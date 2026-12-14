@@ -1,9 +1,11 @@
+from src.main.constants import *
+
 class Zone:
     def __init__(self, width, height):
         self.width = width
         self.height = height
         
-        self.walls = []     # 0: Floor, 1: Wall
+        self.walls = []
         self.tiles = []     # List of tuples of sprite coordinates
 
     # Temporary, we want to eventually load these from pre-build files
@@ -12,17 +14,16 @@ class Zone:
             column = []
             column_walls = []
             for y in range(self.height):
-                i = 0
                 tile = (3,0)
                 if x == 0 or x == self.width-1:
-                    i = 1
+                    wall = True
                     tile = (0,1)
                 elif y == 0 or y == self.height-1:
-                    i = 1
+                    wall = True
                     tile = (1,0)
                 else:
-                    # Floor
-                    tile = (1,1)
+                    wall = False
+                    tile = (5,0)
 
                 # Corners
                 if x == 0 and y == 0:
@@ -35,6 +36,13 @@ class Zone:
                     tile = (2,2)
 
                 column.append(tile)
-                column_walls.append(i)
+                column_walls.append(wall)
             self.tiles.append(column)
             self.walls.append(column_walls)
+
+    def wall_by_pos(self, px, py):
+        x = int(px / TILE_SIZE)
+        y = int(py / TILE_SIZE)
+        if x >= len(self.walls) or y >= len(self.walls[0]) or x < 0 or y < 0:
+            return True
+        return self.walls[x][y]
