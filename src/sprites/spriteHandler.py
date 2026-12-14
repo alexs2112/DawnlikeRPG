@@ -3,6 +3,13 @@ import os
 from src.main.constants import *
 from src.sprites.sprite import Sprite
 
+_sprite_handler = None
+def get_sprite_handler():
+    global _sprite_handler
+    if not _sprite_handler:
+        _sprite_handler = SpriteHandler()
+    return _sprite_handler
+
 class SpriteHandler:
     def __init__(self):
         pass
