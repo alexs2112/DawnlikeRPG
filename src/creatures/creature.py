@@ -1,11 +1,22 @@
 import pygame
+from enum import Enum
 from src.main.constants import *
+
+class State(Enum):
+    IDLE = 0
+
+class Alignment(Enum):
+    ENEMY = 0       # Will harm you
+    NEUTRAL = 1     # Will not harm nor help you
+    FRIEND = 2      # Will help you
+    PLAYER = -1     # Is controlled by you
 
 class Creature:
     def __init__(self, name, sprite):
         self.name = name
         self.sprite = sprite
-        self.state = "IDLE"
+        self.state = State.IDLE
+        self.alignment = Alignment.ENEMY
         self.x = 0
         self.y = 0
         self.tile = (-1, -1)    # Coordinates of the tile this creature occupies during combat

@@ -1,4 +1,5 @@
 from src.main.constants import *
+from src.creatures.creatureFactory import get_creature_factory
 
 class Zone:
     def __init__(self, width, height):
@@ -7,6 +8,8 @@ class Zone:
         
         self.walls = []
         self.tiles = []     # List of tuples of sprite coordinates
+
+        self.creatures = [] # List of all non-player creatures
 
     # Temporary, we want to eventually load these from pre-build files
     def generate_zone(self):
@@ -40,9 +43,18 @@ class Zone:
             self.tiles.append(column)
             self.walls.append(column_walls)
 
+        self.creatureFactory = get_creature_factory()
+        self.add_creature(self.creatureFactory.enemy(), self.width-3, self.height-3)
+
     def wall_by_pos(self, px, py):
         x = int(px / TILE_SIZE)
         y = int(py / TILE_SIZE)
         if x >= len(self.walls) or y >= len(self.walls[0]) or x < 0 or y < 0:
             return True
         return self.walls[x][y]
+
+    def add_creature(self, creature, tx, ty):
+        self.creatures.append(creature)
+        creature.tile = (tx, ty)
+        creature.x = tx * TILE_SIZE
+        creature.y = ty * TILE_SIZE

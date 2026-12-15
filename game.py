@@ -2,8 +2,7 @@ import pygame
 from src.main.constants import *
 from src.screens.exploreScreen import ExploreScreen
 from src.world.zone import Zone
-from src.creatures.creature import Creature
-from src.sprites.spriteHandler import get_sprite_handler
+from src.creatures.creatureFactory import get_creature_factory
 
 CLOCK = pygame.time.Clock()
 
@@ -18,12 +17,10 @@ class Game:
         self.screen = ExploreScreen(self.canvas, self.player, self.zone)
 
     def new_game(self):
-        # Load temp sprite
-        spriteHandler = get_sprite_handler()
-        sprite = spriteHandler.load_sprite("character.png", 16, 16, 0, 2)
-        self.player = Creature("Player", sprite)
-        self.player.x = 6 * TILE_SIZE
-        self.player.y = 4 * TILE_SIZE
+        self.creatureFactory = get_creature_factory()
+        self.player = self.creatureFactory.player()
+        self.player.x = 2 * TILE_SIZE
+        self.player.y = 2 * TILE_SIZE
 
         # Load temp area
         self.zone = Zone(13, 8)

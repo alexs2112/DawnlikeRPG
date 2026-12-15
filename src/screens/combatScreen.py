@@ -69,6 +69,3 @@ class CombatScreen(ZoneScreen):
                 if not self.movements[c]:
                     self.movements.pop(c, None)
             self.canvas.blit(c.get_sprite(), (c.x, c.y))
-
-    def get_creatures(self):
-        return [self.player]
