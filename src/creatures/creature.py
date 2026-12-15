@@ -11,16 +11,45 @@ class Alignment(Enum):
     FRIEND = 2      # Will help you
     PLAYER = -1     # Is controlled by you
 
+class Stat(Enum):
+    SPEED = "speed"
+    MOVEMENT = "movement"
+
 class Creature:
     def __init__(self, name, sprite):
+        # General Values
         self.name = name
-        self.sprite = sprite
-        self.state = State.IDLE
-        self.alignment = Alignment.ENEMY
+
+        # Position Values
         self.x = 0
         self.y = 0
         self.tile = (-1, -1)    # Coordinates of the tile this creature occupies during combat
+
+        # Sprite Values
+        self.sprite = sprite
+        self.state = State.IDLE
         self.facing = 0         # 0: Left, 1: Right
+
+        # AI Values
+        self.alignment = Alignment.ENEMY
+
+        # Combat Values
+        self.stat = {
+            Stat.SPEED: 10,
+            Stat.MOVEMENT: 3
+        }
+        self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
+
+    def get(self, value):
+        if value in self.stat:
+            return self.stat[value]
+        raise KeyError(f"{self.name} - InvalidKey: .get({value})")
+
+    def set(self, key, value):
+        if key in self.stat:
+            self.stat[key] = value
+            return True
+        raise KeyError(f"{self.name} - InvalidKey: .set({key}, {value})")
 
     def get_sprite(self):
         if self.facing:

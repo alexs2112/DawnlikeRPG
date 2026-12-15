@@ -3,12 +3,15 @@ import math
 import numpy as np
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
+from src.creatures.turnQueue import TurnQueue
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
         super().__init__(canvas, player, zone)
         self.movements = {}
-        self.arrange_creatures()
+        creatures = self.arrange_creatures()
+        self.turn_queue = TurnQueue(creatures)
+        self.current_turn = self.turn_queue.next()
 
     def arrange_creatures(self):
         # Place each creature from their current absolute position onto the tile they are nearest to
@@ -16,6 +19,7 @@ class CombatScreen(ZoneScreen):
         for c in creatures:
             t = c.tile_at_center()
             self.move_creature_to_tile(c, t)
+        return creatures
 
     def move_creature_to_tile(self, c, t):
         tx, ty = t

@@ -1,6 +1,5 @@
 from src.creatures.creature import *
 from src.sprites.spriteHandler import get_sprite_handler
-from src.creatures.creature import Creature
 
 _creature_factory = None
 def get_creature_factory():
@@ -22,4 +21,5 @@ class CreatureFactory:
     def enemy(self):
         s = self.spriteHandler.load_sprite(sx=0, sy=16)
         c = Creature("Enemy", s)
+        c.set(Stat.SPEED, 15)
         return c

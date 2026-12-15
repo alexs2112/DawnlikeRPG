@@ -13,4 +13,5 @@ No AI was used in the making of this toy.
 - Account for creature sprite size for collisions, as sprites can have blank space on the sides that should not cause a collision
     - Probably easiest to do a range of sizes for creatures, not strictly the same size as each tile and each other
 - Level editor
+    - Investigate using Tiled for this rather than writing our own
 - Everything else
