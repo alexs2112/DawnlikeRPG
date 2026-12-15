@@ -62,6 +62,7 @@ class CombatScreen(ZoneScreen):
 
     def display(self):
         super().display()
+        self.draw_queue()
 
     def draw_creatures(self):
         creatures = self.get_creatures()
@@ -73,3 +74,15 @@ class CombatScreen(ZoneScreen):
                 if not self.movements[c]:
                     self.movements.pop(c, None)
             self.canvas.blit(c.get_sprite(), (c.x, c.y))
+
+    def draw_queue(self):
+        x = 10 * TILE_SIZE + 16
+        y = 16
+        fontSize = 48
+        self.write("Turn Order:", fontSize, (x,y))
+        y += fontSize
+        self.write(self.current_turn.name, fontSize, (x,y), GREEN)
+
+        for c in self.turn_queue.queue:
+            y += fontSize
+            self.write(c.name, fontSize, (x,y), LIGHTGRAY)

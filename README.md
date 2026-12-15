@@ -14,4 +14,9 @@ No AI was used in the making of this toy.
     - Probably easiest to do a range of sizes for creatures, not strictly the same size as each tile and each other
 - Level editor
     - Investigate using Tiled for this rather than writing our own
+- Make our colour constants fit the DawnBringer palette
 - Everything else
+
+### Credits
+- [DawnLike Tileset by DragonDePlatino and DawnBringer](https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181)
+- [BoldPixels Font by Yūki](https://yukipixels.itch.io/boldpixels)
