@@ -38,7 +38,6 @@ class TileHandler:
         scaled = pygame.transform.scale(subsurface, (TILE_SIZE, TILE_SIZE))
         self.tiles["null"] = scaled
 
-
     def get(self, filename, x, y):
         if filename not in self.tiles:
             return self.tiles["null"]

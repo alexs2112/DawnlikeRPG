@@ -1,9 +1,11 @@
 import pygame
 import math
 import numpy as np
+import src.main.controls as Controls
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
+from src.creatures.creature import Stat
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
@@ -69,23 +71,30 @@ class CombatScreen(ZoneScreen):
                 # If we control the creature (currently: Always)
                 elif event.key == pygame.K_RETURN:
                     self.current = self.turn_queue.next()
-                elif event.key == pygame.K_LEFT:
-                    new_t = (self.current.tile[0] - 1, self.current.tile[1])
-                    self.bump(self.current, new_t)
-                elif event.key == pygame.K_RIGHT:
-                    new_t = (self.current.tile[0] + 1, self.current.tile[1])
-                    self.bump(self.current, new_t)
-                elif event.key == pygame.K_UP:
-                    new_t = (self.current.tile[0], self.current.tile[1] - 1)
-                    self.bump(self.current, new_t)
-                elif event.key == pygame.K_DOWN:
-                    new_t = (self.current.tile[0], self.current.tile[1] + 1)
-                    self.bump(self.current, new_t)
+                    self.current.ap = self.current.get(Stat.MAX_AP)
+
+                elif event.key in Controls.MOVEMENT:
+                    if self.current.ap > 0:
+                        if event.key in Controls.LEFT:
+                            new_t = (self.current.tile[0] - 1, self.current.tile[1])
+                        elif event.key in Controls.RIGHT:
+                            new_t = (self.current.tile[0] + 1, self.current.tile[1])
+                        elif event.key in Controls.UP:
+                            new_t = (self.current.tile[0], self.current.tile[1] - 1)
+                        elif event.key in Controls.DOWN:
+                            new_t = (self.current.tile[0], self.current.tile[1] + 1)
+
+                        if self.bump(self.current, new_t):
+                            self.current.ap -= 1
         return self
 
     def display(self):
         super().display()
-        self.draw_queue()
+        x = 10 * TILE_SIZE + 16
+        y = 16
+
+        x,y = self.draw_current_stats(x,y)
+        self.draw_queue(x,y)
 
     def draw_creatures(self):
         creatures = self.zone.get_creatures()
@@ -98,9 +107,20 @@ class CombatScreen(ZoneScreen):
                     self.movements.pop(c, None)
             self.canvas.blit(c.get_sprite(), (c.x, c.y))
 
-    def draw_queue(self):
-        x = 10 * TILE_SIZE + 16
-        y = 16
+    def draw_current_stats(self, x, y):
+        fontSize = 48
+        self.write(self.current.name, fontSize, (x,y))
+        y += fontSize
+
+        for i in range(self.current.get(Stat.MAX_AP)):
+            if i < self.current.ap:
+                self.draw("gui.png", (0,16), (x + i*48, y), (fontSize,fontSize))
+            else:
+                self.draw("gui.png", (16,16), (x + i*48, y), (fontSize,fontSize))
+        y += fontSize + 16
+        return x, y
+
+    def draw_queue(self, x, y):
         fontSize = 48
         self.write("Turn Order:", fontSize, (x,y))
         y += fontSize
@@ -109,3 +129,4 @@ class CombatScreen(ZoneScreen):
         for c in self.turn_queue.queue:
             y += fontSize
             self.write(c.name, fontSize, (x,y), LIGHTGRAY)
+        return x, y + fontSize

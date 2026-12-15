@@ -12,6 +12,9 @@ class Screen:
         # Cache loading fonts by size
         self.fonts = {}
 
+        # Cache loaded UI elements by filename and rect (formatted as a string)
+        self.cache = {}
+
     def load_resources(self):
         pass
 
@@ -27,4 +30,24 @@ class Screen:
         else:
             font = self.fonts[size]
         text = font.render(text, False, colour)
-        self.canvas.blit(text, pos)        
+        self.canvas.blit(text, pos) 
+
+    def draw(self, filename, src, dest, dimensions):
+        # src: (x,y) or (x,y,w,h)
+        # dest: (pos_x, pos_y)
+        # dimensions: (width, height)
+        if len(src) == 4:
+            x,y,w,h = src
+        else:
+            x,y = src
+            w = 16
+            h = 16
+        name = f"{filename}-{x}-{y}-{w}-{h}"
+        if name in self.cache:
+            subsurface = self.cache[name]
+        else:
+            image = pygame.image.load(os.path.join("resources", filename))
+            subsurface = image.subsurface(x,y,w,h)
+            self.cache[name] = subsurface
+        scaled = pygame.transform.scale(subsurface, dimensions)
+        self.canvas.blit(scaled, dest)

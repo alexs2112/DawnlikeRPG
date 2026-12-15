@@ -16,6 +16,7 @@ class Stat(Enum):
     SPEED = "speed"
     MOVEMENT = "movement"
     MAX_HP = "max_hp"
+    MAX_AP = "max_ap"
     DAMAGE = "damage"
 
 class Creature:
@@ -38,10 +39,12 @@ class Creature:
 
         # Combat Values
         self.hp = 1
+        self.ap = 2
         self.stat = {
             Stat.SPEED: 10,
             Stat.MOVEMENT: 3,
             Stat.MAX_HP: 1,
+            Stat.MAX_AP: 2,
             Stat.DAMAGE: (0,1)
         }
         self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
