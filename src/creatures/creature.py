@@ -29,27 +29,33 @@ class Creature:
             return self.sprite.get()
 
     def move(self, dx, dy, zone):
-        # Check pos
-        cx = self.x + dx
-        cy = self.y + dy
+        # Get coordinates for all four corners of the sprite
+        # Only the two relevant coordinates need to be checked
+        # C1__C2
+        #  |  |
+        # C3__C4
+        cx1, cy1 = self.x + dx, self.y + dy
+        cx2, cy2 = self.x + dx + TILE_SIZE - 1, self.y + dy
+        cx3, cy3 = self.x + dx, self.y + dy + TILE_SIZE - 1
+        cx4, cy4 = self.x + dx + TILE_SIZE - 1, self.y + dy + TILE_SIZE - 1
 
         if dx < 0:
-            cx += 1
             self.facing = 0
+            if not (zone.can_walk_pos(cx1, cy1) and zone.can_walk_pos(cx3, cy3)):
+                return False
         elif dx > 0:
-            cx += TILE_SIZE - 1 # Account for own sprite size when moving right
             self.facing = 1
-        if dy > 0:
-            cy += TILE_SIZE  - 1# Account for own sprite size when moving down
+            if not (zone.can_walk_pos(cx2, cy2) and zone.can_walk_pos(cx4, cy4)):
+                return False
         elif dy < 0:
-            cy += 1
-
-        if zone.wall_by_pos(cx, cy):
-            return False
-        else:
-            self.x += dx
-            self.y += dy
-            return True
+            if not (zone.can_walk_pos(cx1, cy1) and zone.can_walk_pos(cx2, cy2)):
+                return False
+        elif dy > 0:
+            if not (zone.can_walk_pos(cx3, cy3) and zone.can_walk_pos(cx4, cy4)):
+                return False
+        self.x += dx
+        self.y += dy
+        return True
 
     def move_tile(self, tile, zone):
         if tile[0] > self.tile[0]:

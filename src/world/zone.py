@@ -53,6 +53,14 @@ class Zone:
             return True
         return self.walls[x][y]
 
+    def can_walk_pos(self, px, py):
+        if self.wall_by_pos(px, py):
+            return False
+        for c in self.creatures:
+            if px >= c.x and px < c.x + TILE_SIZE and py >= c.y and py < c.y + TILE_SIZE:
+                return False
+        return True
+
     def add_creature(self, creature, tx, ty):
         self.creatures.append(creature)
         creature.tile = (tx, ty)
