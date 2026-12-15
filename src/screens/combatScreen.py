@@ -1,0 +1,74 @@
+import pygame
+import math
+import numpy as np
+from src.main.constants import *
+from src.screens.zoneScreen import ZoneScreen
+
+class CombatScreen(ZoneScreen):
+    def __init__(self, canvas, player, zone):
+        super().__init__(canvas, player, zone)
+        self.movements = {}
+        self.arrange_creatures()
+
+    def arrange_creatures(self):
+        # Place each creature from their current absolute position onto the tile they are nearest to
+        creatures = self.get_creatures()
+        for c in creatures:
+            t = c.tile_at_center()
+            self.move_creature_to_tile(c, t)
+
+    def move_creature_to_tile(self, c, t):
+        tx, ty = t
+        dx = tx * TILE_SIZE
+        dy = ty * TILE_SIZE
+
+        # Absolute distance between creature and target tile
+        dist = math.dist((c.x, c.y), (dx, dy))
+        num_points = math.ceil(dist / MOVEMENT_SPEED)
+        x_points = np.linspace(c.x, dx, num_points)
+        y_points = np.linspace(c.y, dy, num_points)
+        points = list(zip(x_points, y_points))
+
+        # Make sure this path exists and does not path into a wall
+        move_success = c.move_tile(t, self.zone)
+        if move_success and points:
+            self.movements[c] = points
+
+    def handle(self, events):
+        for event in events:
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return None
+                elif event.key == pygame.K_SPACE:
+                    from src.screens.exploreScreen import ExploreScreen
+                    return ExploreScreen(self.canvas, self.player, self.zone)
+                elif event.key == pygame.K_LEFT:
+                    new_t = (self.player.tile[0] - 1, self.player.tile[1])
+                    self.move_creature_to_tile(self.player, new_t)
+                elif event.key == pygame.K_RIGHT:
+                    new_t = (self.player.tile[0] + 1, self.player.tile[1])
+                    self.move_creature_to_tile(self.player, new_t)
+                elif event.key == pygame.K_UP:
+                    new_t = (self.player.tile[0], self.player.tile[1] - 1)
+                    self.move_creature_to_tile(self.player, new_t)
+                elif event.key == pygame.K_DOWN:
+                    new_t = (self.player.tile[0], self.player.tile[1] + 1)
+                    self.move_creature_to_tile(self.player, new_t)
+        return self
+
+    def display(self):
+        super().display()
+
+    def draw_creatures(self):
+        creatures = self.get_creatures()
+        for c in creatures:
+            if c in self.movements:
+                nx, ny = self.movements[c].pop(0)
+                c.x = nx
+                c.y = ny
+                if not self.movements[c]:
+                    self.movements.pop(c, None)
+            self.canvas.blit(c.get_sprite(), (c.x, c.y))
+
+    def get_creatures(self):
+        return [self.player]

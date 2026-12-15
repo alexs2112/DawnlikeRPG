@@ -1,7 +1,7 @@
 import pygame
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
-from src.sprites.tileHandler import get_tile_handler
+from src.screens.combatScreen import CombatScreen
 
 WIDTH = 16
 HEIGHT = 16
@@ -13,8 +13,6 @@ class ExploreScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
         super().__init__(canvas, player, zone)
 
-        self.tile_handler = get_tile_handler()
-
     def handle(self, events):
         keys = pygame.key.get_pressed()
         if keys[pygame.K_DOWN]:
@@ -25,6 +23,13 @@ class ExploreScreen(ZoneScreen):
             self.player.move(-MOVEMENT_SPEED, 0, self.zone)
         if keys[pygame.K_RIGHT]:
             self.player.move(MOVEMENT_SPEED, 0, self.zone)
+
+        for event in events:
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return None
+                elif event.key == pygame.K_SPACE:
+                    return CombatScreen(self.canvas, self.player, self.zone)
         return self
 
     def display(self):

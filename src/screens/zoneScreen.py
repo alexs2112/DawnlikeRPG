@@ -1,9 +1,11 @@
 from src.main.constants import *
 from src.screens.screen import Screen
+from src.sprites.tileHandler import get_tile_handler
 
 class ZoneScreen(Screen):
     def __init__(self, canvas, player, zone):
         super().__init__(canvas)
+        self.tile_handler = get_tile_handler()
         self.player = player
         self.zone = zone
 
@@ -20,6 +22,8 @@ class ZoneScreen(Screen):
                     filename = "floor.png"
                 sprite = self.tile_handler.get(filename, tile[0], tile[1])
                 self.canvas.blit(sprite, (x*TILE_SIZE, y*TILE_SIZE))
+        self.draw_creatures()
 
+    def draw_creatures(self):
         self.canvas.blit(self.player.get_sprite(), (self.player.x, self.player.y))
     
