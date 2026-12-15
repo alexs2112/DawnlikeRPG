@@ -1,5 +1,6 @@
 import pygame
 from enum import Enum
+from random import randint
 from src.main.constants import *
 
 class State(Enum):
@@ -14,6 +15,8 @@ class Alignment(Enum):
 class Stat(Enum):
     SPEED = "speed"
     MOVEMENT = "movement"
+    MAX_HP = "max_hp"
+    DAMAGE = "damage"
 
 class Creature:
     def __init__(self, name, sprite):
@@ -34,9 +37,12 @@ class Creature:
         self.alignment = Alignment.ENEMY
 
         # Combat Values
+        self.hp = 1
         self.stat = {
             Stat.SPEED: 10,
-            Stat.MOVEMENT: 3
+            Stat.MOVEMENT: 3,
+            Stat.MAX_HP: 1,
+            Stat.DAMAGE: (0,1)
         }
         self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
 
@@ -97,9 +103,15 @@ class Creature:
             return True
         else:
             return False
-            
 
     def tile_at_center(self):
         cx = self.x + TILE_SIZE / 2 - 1
         cy = self.y + TILE_SIZE / 2 - 1
         return int(cx / TILE_SIZE), int(cy / TILE_SIZE)
+
+    def attack(self, other):
+        damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1] + 1)
+        other.hp -= damage
+        print (f"{self.name} attacks {other.name} for {damage} damage.")
+        if other.hp <= 0:
+            print(f"{other.name} dies.")

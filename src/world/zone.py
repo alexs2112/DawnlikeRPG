@@ -68,13 +68,21 @@ class Zone:
     def can_walk_tile(self, tx, ty):
         if self.walls[tx][ty]:
             return False
-        for c in self.get_creatures():
-            if c.tile[0] == tx and c.tile[1] == ty:
-                return False
+        if self.creature_at_tile((tx,ty)):
+            return False
         return True
+
+    def creature_at_tile(self, tile):
+        for c in self.get_creatures():
+            if c.tile == tile:
+                return c
+        return None
 
     def add_creature(self, creature, tx, ty):
         self.creatures.append(creature)
         creature.tile = (tx, ty)
         creature.x = tx * TILE_SIZE
         creature.y = ty * TILE_SIZE
+
+    def remove_creature(self, creature):
+        self.creatures.remove(creature)

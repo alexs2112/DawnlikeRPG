@@ -37,6 +37,23 @@ class CombatScreen(ZoneScreen):
         move_success = c.move_tile(t, self.zone)
         if move_success and points:
             self.movements[c] = points
+            return True
+        else:
+            return False
+
+    # This will need to be refactored when we implement mouse controls and pathfinding
+    def bump(self, c, t):
+        # If creature in space, attack them
+        other = self.zone.creature_at_tile(t)
+        if other:
+            c.attack(other)
+            if other.hp <= 0:
+                self.zone.remove_creature(other)
+                self.turn_queue.remove(other)
+            return True
+
+        # Else, try to move
+        return self.move_creature_to_tile(c,t)
 
     def handle(self, events):
         for event in events:
@@ -54,16 +71,16 @@ class CombatScreen(ZoneScreen):
                     self.current = self.turn_queue.next()
                 elif event.key == pygame.K_LEFT:
                     new_t = (self.current.tile[0] - 1, self.current.tile[1])
-                    self.move_creature_to_tile(self.current, new_t)
+                    self.bump(self.current, new_t)
                 elif event.key == pygame.K_RIGHT:
                     new_t = (self.current.tile[0] + 1, self.current.tile[1])
-                    self.move_creature_to_tile(self.current, new_t)
+                    self.bump(self.current, new_t)
                 elif event.key == pygame.K_UP:
                     new_t = (self.current.tile[0], self.current.tile[1] - 1)
-                    self.move_creature_to_tile(self.current, new_t)
+                    self.bump(self.current, new_t)
                 elif event.key == pygame.K_DOWN:
                     new_t = (self.current.tile[0], self.current.tile[1] + 1)
-                    self.move_creature_to_tile(self.current, new_t)
+                    self.bump(self.current, new_t)
         return self
 
     def display(self):
