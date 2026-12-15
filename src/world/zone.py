@@ -9,7 +9,11 @@ class Zone:
         self.walls = []
         self.tiles = []     # List of tuples of sprite coordinates
 
+        self.player = None
         self.creatures = [] # List of all non-player creatures
+
+    def get_creatures(self):
+        return [self.player] + self.creatures
 
     # Temporary, we want to eventually load these from pre-build files
     def generate_zone(self):
@@ -56,8 +60,16 @@ class Zone:
     def can_walk_pos(self, px, py):
         if self.wall_by_pos(px, py):
             return False
-        for c in self.creatures:
+        for c in self.get_creatures():
             if px >= c.x and px < c.x + TILE_SIZE and py >= c.y and py < c.y + TILE_SIZE:
+                return False
+        return True
+
+    def can_walk_tile(self, tx, ty):
+        if self.walls[tx][ty]:
+            return False
+        for c in self.get_creatures():
+            if c.tile[0] == tx and c.tile[1] == ty:
                 return False
         return True
 

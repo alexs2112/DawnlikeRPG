@@ -25,6 +25,7 @@ class Game:
         # Load temp area
         self.zone = Zone(10, 8)
         self.zone.generate_zone()
+        self.zone.player = self.player
 
     def main_loop(self):
         while True:

@@ -25,8 +25,5 @@ class ZoneScreen(Screen):
         self.draw_creatures()
 
     def draw_creatures(self):
-        for c in self.get_creatures():
+        for c in self.zone.get_creatures():
             self.canvas.blit(c.get_sprite(), (c.x, c.y))
-
-    def get_creatures(self):
-        return [self.player] + self.zone.creatures

@@ -92,11 +92,12 @@ class Creature:
         elif tile[0] < self.tile[0]:
             self.facing = 0
 
-        if zone.walls[tile[0]][tile[1]]:
-            return False
-        else:
+        if zone.can_walk_tile(tile[0], tile[1]):
             self.tile = tile
             return True
+        else:
+            return False
+            
 
     def tile_at_center(self):
         cx = self.x + TILE_SIZE / 2 - 1

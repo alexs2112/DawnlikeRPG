@@ -11,11 +11,11 @@ class CombatScreen(ZoneScreen):
         self.movements = {}
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
-        self.current_turn = self.turn_queue.next()
+        self.current = self.turn_queue.next()
 
     def arrange_creatures(self):
         # Place each creature from their current absolute position onto the tile they are nearest to
-        creatures = self.get_creatures()
+        creatures = self.zone.get_creatures()
         for c in creatures:
             t = c.tile_at_center()
             self.move_creature_to_tile(c, t)
@@ -41,23 +41,29 @@ class CombatScreen(ZoneScreen):
     def handle(self, events):
         for event in events:
             if event.type == pygame.KEYDOWN:
+
+                # Temp
                 if event.key == pygame.K_ESCAPE:
                     return None
                 elif event.key == pygame.K_SPACE:
                     from src.screens.exploreScreen import ExploreScreen
                     return ExploreScreen(self.canvas, self.player, self.zone)
+
+                # If we control the creature (currently: Always)
+                elif event.key == pygame.K_RETURN:
+                    self.current = self.turn_queue.next()
                 elif event.key == pygame.K_LEFT:
-                    new_t = (self.player.tile[0] - 1, self.player.tile[1])
-                    self.move_creature_to_tile(self.player, new_t)
+                    new_t = (self.current.tile[0] - 1, self.current.tile[1])
+                    self.move_creature_to_tile(self.current, new_t)
                 elif event.key == pygame.K_RIGHT:
-                    new_t = (self.player.tile[0] + 1, self.player.tile[1])
-                    self.move_creature_to_tile(self.player, new_t)
+                    new_t = (self.current.tile[0] + 1, self.current.tile[1])
+                    self.move_creature_to_tile(self.current, new_t)
                 elif event.key == pygame.K_UP:
-                    new_t = (self.player.tile[0], self.player.tile[1] - 1)
-                    self.move_creature_to_tile(self.player, new_t)
+                    new_t = (self.current.tile[0], self.current.tile[1] - 1)
+                    self.move_creature_to_tile(self.current, new_t)
                 elif event.key == pygame.K_DOWN:
-                    new_t = (self.player.tile[0], self.player.tile[1] + 1)
-                    self.move_creature_to_tile(self.player, new_t)
+                    new_t = (self.current.tile[0], self.current.tile[1] + 1)
+                    self.move_creature_to_tile(self.current, new_t)
         return self
 
     def display(self):
@@ -65,7 +71,7 @@ class CombatScreen(ZoneScreen):
         self.draw_queue()
 
     def draw_creatures(self):
-        creatures = self.get_creatures()
+        creatures = self.zone.get_creatures()
         for c in creatures:
             if c in self.movements:
                 nx, ny = self.movements[c].pop(0)
@@ -81,7 +87,7 @@ class CombatScreen(ZoneScreen):
         fontSize = 48
         self.write("Turn Order:", fontSize, (x,y))
         y += fontSize
-        self.write(self.current_turn.name, fontSize, (x,y), GREEN)
+        self.write(self.current.name, fontSize, (x,y), GREEN)
 
         for c in self.turn_queue.queue:
             y += fontSize
