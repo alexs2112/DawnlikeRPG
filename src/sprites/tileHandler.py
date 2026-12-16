@@ -26,17 +26,15 @@ class TileHandler:
             for x in range(w):
                 col = []
                 for y in range(h):
-                    subsurface = image.subsurface(x*16, y*16, 16, 16)
-                    scaled = pygame.transform.scale(subsurface, (TILE_SIZE, TILE_SIZE))
-                    col.append(scaled)
+                    tile = image.subsurface(x*16, y*16, 16, 16)
+                    col.append(tile)
                 tiles.append(col)
             self.tiles[file] = tiles
 
         # Add a null tile if we cannot load it for some reason
         image = pygame.image.load(os.path.join("resources", "gui.png"))
-        subsurface = image.subsurface(0, 0, 16, 16)
-        scaled = pygame.transform.scale(subsurface, (TILE_SIZE, TILE_SIZE))
-        self.tiles["null"] = scaled
+        tile = image.subsurface(0, 0, 16, 16)
+        self.tiles["null"] = tile
 
     def get(self, filename, x, y):
         if filename not in self.tiles:

@@ -35,6 +35,7 @@ class Game:
                 if event.type == pygame.QUIT:
                     return
 
+            self.screen.update()
             self.screen = self.screen.handle(events)
             if not self.screen:
                 return

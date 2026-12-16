@@ -90,13 +90,13 @@ class CombatScreen(ZoneScreen):
 
     def display(self):
         super().display()
-        x = 10 * TILE_SIZE + 16
+        x = 10 * TILE_SIZE * TILE_SCALE + 16
         y = 16
 
         x,y = self.draw_current_stats(x,y)
         self.draw_queue(x,y)
 
-    def draw_creatures(self):
+    def update(self):
         creatures = self.zone.get_creatures()
         for c in creatures:
             if c in self.movements:
@@ -105,7 +105,6 @@ class CombatScreen(ZoneScreen):
                 c.y = ny
                 if not self.movements[c]:
                     self.movements.pop(c, None)
-            self.canvas.blit(c.get_sprite(), (c.x, c.y))
 
     def draw_current_stats(self, x, y):
         fontSize = 48

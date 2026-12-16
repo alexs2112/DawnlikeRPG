@@ -85,4 +85,5 @@ class Zone:
         creature.y = ty * TILE_SIZE
 
     def remove_creature(self, creature):
+        # TODO: This crashes if the player dies lol
         self.creatures.remove(creature)

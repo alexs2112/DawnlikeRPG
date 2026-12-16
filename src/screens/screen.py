@@ -7,7 +7,6 @@ FONT_PATH = "BoldPixels.ttf"
 class Screen:
     def __init__(self, canvas):
         self.canvas = canvas
-        self.load_resources()
 
         # Cache loading fonts by size
         self.fonts = {}
@@ -15,12 +14,15 @@ class Screen:
         # Cache loaded UI elements by filename and rect (formatted as a string)
         self.cache = {}
 
-    def load_resources(self):
+    # 1. Triggers once per frame
+    def update(self):
         pass
 
+    # 2. Handle player events, checks for events once per frame
     def handle(self, events):
         pass
 
+    # 3. Triggers once per frame to update the canvas
     def display(self):
         self.canvas.fill(BLACK)
 
