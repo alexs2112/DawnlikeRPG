@@ -11,7 +11,8 @@ class ZoneScreen(Screen):
 
     def display(self):
         super().display()
-    
+
+        self.camera.set_center((self.player.x, self.player.y))
         self.camera.update()
         view = self.camera.get_scaled()
         self.canvas.blit(view, (0,0))

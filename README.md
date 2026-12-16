@@ -9,7 +9,6 @@ No AI was used in the making of this toy.
 
 ### TODO LIST
 **Milestones**
-- Decouple screen view with map and player coordinates
 - Zone event triggers
     - Walking near an enemy triggers combat
 - NPC AI
@@ -19,6 +18,7 @@ No AI was used in the making of this toy.
 - Level editor
     - Investigate using Tiled for this rather than writing our own
 - Combat Overhaul
+- Field of view & memory of what has been seen
 - Everything else
 
 **Explore Mode**
