@@ -32,7 +32,9 @@ No AI was used in the making of this toy.
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette
+- Debug logging
 
 ### Credits
+- [Tiled Map Editor](https://www.mapeditor.org/)
 - [DawnLike Tileset by DragonDePlatino and DawnBringer](https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181)
 - [BoldPixels Font by Yūki](https://yukipixels.itch.io/boldpixels)

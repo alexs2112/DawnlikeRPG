@@ -1,61 +1,39 @@
 from src.main.constants import *
+from src.world.zoneLoader import ZoneLoader
 from src.creatures.creatureFactory import get_creature_factory
 
+WALL_FILE = "wall.png"
+
 class Zone:
-    def __init__(self, width, height):
-        self.width = width
-        self.height = height
-        
-        self.walls = []
-        self.tiles = []     # List of tuples of sprite coordinates
+    def __init__(self, filename):
+        self.data = ZoneLoader(filename)
+        self.data.load()
+        self.width = self.data.width
+        self.height = self.data.height
 
         self.player = None
         self.creatures = [] # List of all non-player creatures
 
+        # Temporary
+        self.creatureFactory = get_creature_factory()
+        self.add_creature(self.creatureFactory.enemy(), self.width-3, self.height-3)
+
     def get_creatures(self):
         return [self.player] + self.creatures
 
-    # Temporary, we want to eventually load these from pre-build files
-    def generate_zone(self):
-        for x in range(self.width):
-            column = []
-            column_walls = []
-            for y in range(self.height):
-                tile = (3,0)
-                if x == 0 or x == self.width-1:
-                    wall = True
-                    tile = (0,1)
-                elif y == 0 or y == self.height-1:
-                    wall = True
-                    tile = (1,0)
-                else:
-                    wall = False
-                    tile = (5,0)
+    def get_tile(self, tx, ty):
+        return self.data.get_tile(tx,ty)
 
-                # Corners
-                if x == 0 and y == 0:
-                    tile = (0,0)
-                elif x == 0 and y == self.height-1:
-                    tile = (0,2)
-                elif x == self.width-1 and y == 0:
-                    tile = (2,0)
-                elif x == self.width-1 and y == self.height-1:
-                    tile = (2,2)
-
-                column.append(tile)
-                column_walls.append(wall)
-            self.tiles.append(column)
-            self.walls.append(column_walls)
-
-        self.creatureFactory = get_creature_factory()
-        self.add_creature(self.creatureFactory.enemy(), self.width-3, self.height-3)
+    def is_wall(self, tx, ty):
+        _, filename = self.data.get_tile(tx,ty)
+        return filename == WALL_FILE
 
     def wall_by_pos(self, px, py):
         x = int(px / TILE_SIZE)
         y = int(py / TILE_SIZE)
-        if x >= len(self.walls) or y >= len(self.walls[0]) or x < 0 or y < 0:
+        if x >= self.width or y >= self.height or x < 0 or y < 0:
             return True
-        return self.walls[x][y]
+        return self.is_wall(x,y)
 
     def can_walk_pos(self, px, py):
         if self.wall_by_pos(px, py):
@@ -66,7 +44,7 @@ class Zone:
         return True
 
     def can_walk_tile(self, tx, ty):
-        if self.walls[tx][ty]:
+        if self.is_wall(tx,ty):
             return False
         if self.creature_at_tile((tx,ty)):
             return False

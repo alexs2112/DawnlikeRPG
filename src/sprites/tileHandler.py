@@ -19,16 +19,14 @@ class TileHandler:
 
     def load_tiles(self):
         for file in FILES:
-            image = pygame.image.load(os.path.join("resources", file))
-            w = int(image.get_width() / 16)
-            h = int(image.get_height() / 16)
+            image = pygame.image.load(os.path.join("resources", "tilesets", file))
+            w = int(image.get_width() / TILE_SIZE)
+            h = int(image.get_height() / TILE_SIZE)
             tiles = []
-            for x in range(w):
-                col = []
-                for y in range(h):
+            for y in range(h):
+                for x in range(w):
                     tile = image.subsurface(x*16, y*16, 16, 16)
-                    col.append(tile)
-                tiles.append(col)
+                    tiles.append(tile)
             self.tiles[file] = tiles
 
         # Add a null tile if we cannot load it for some reason
@@ -36,8 +34,9 @@ class TileHandler:
         tile = image.subsurface(0, 0, 16, 16)
         self.tiles["null"] = tile
 
-    def get(self, filename, x, y):
+    def get(self, filename, id):
         if filename not in self.tiles:
             return self.tiles["null"]
-
-        return self.tiles[filename][x][y]
+        if id >= len(self.tiles[filename]):
+            return self.tiles["null"]
+        return self.tiles[filename][id]

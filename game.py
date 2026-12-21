@@ -23,8 +23,7 @@ class Game:
         self.player.y = 2 * TILE_SIZE
 
         # Load temp area
-        self.zone = Zone(10, 8)
-        self.zone.generate_zone()
+        self.zone = Zone("test.tmx")
         self.zone.player = self.player
 
     def main_loop(self):
