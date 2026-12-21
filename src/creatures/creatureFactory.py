@@ -12,14 +12,18 @@ class CreatureFactory:
     def __init__(self):
         self.spriteHandler = get_sprite_handler()
 
+    def creature_by_name(self, name):
+        if name == "skeleton": return self.skeleton()
+        return None
+
     def player(self):
         s = self.spriteHandler.load_sprite(sx=0, sy=0)
         c = Creature("Player", s)
         c.alignment = Alignment.PLAYER
         return c
 
-    def enemy(self):
+    def skeleton(self):
         s = self.spriteHandler.load_sprite(sx=0, sy=16)
-        c = Creature("Enemy", s)
+        c = Creature("Skeleton", s)
         c.set(Stat.SPEED, 15)
         return c

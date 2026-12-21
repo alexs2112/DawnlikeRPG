@@ -10,5 +10,99 @@
     "properties": [
     ],
     "propertyTypes": [
+        {
+            "color": "#ffff0000",
+            "drawFill": true,
+            "id": 2,
+            "members": [
+                {
+                    "name": "creature",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "isActive",
+                    "type": "bool",
+                    "value": true
+                }
+            ],
+            "name": "Creature",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ff00ff00",
+            "drawFill": true,
+            "id": 1,
+            "members": [
+                {
+                    "name": "isActive",
+                    "type": "bool",
+                    "value": true
+                }
+            ],
+            "name": "PlayerSpawn",
+            "type": "class",
+            "useAs": [
+                "property",
+                "object",
+                "project"
+            ]
+        },
+        {
+            "color": "#ff00ffff",
+            "drawFill": true,
+            "id": 3,
+            "members": [
+                {
+                    "name": "arg1",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "arg2",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "arg3",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "function",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "isActive",
+                    "type": "bool",
+                    "value": true
+                }
+            ],
+            "name": "Trigger",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        }
     ]
 }

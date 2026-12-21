@@ -15,8 +15,6 @@ No AI was used in the making of this toy.
     - Combat AI
     - Patrolling NPC enemies
 - Mouse controls
-- Level editor
-    - Investigate using Tiled for this rather than writing our own
 - Combat Overhaul
 - Field of view & memory of what has been seen
 - Everything else

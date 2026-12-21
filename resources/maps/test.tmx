@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="4">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="9">
  <tileset firstgid="1" source="../tilesets/floor.tsx"/>
  <tileset firstgid="820" source="../tilesets/wall.tsx"/>
  <layer id="1" name="Tile Layer 1" width="30" height="20">
@@ -27,9 +27,32 @@
 </data>
  </layer>
  <objectgroup id="2" name="Object Layer 1">
-  <object id="2" name="Hello" x="175" y="127.333" width="23.6667" height="20"/>
-  <object id="3" name="Point" x="151.333" y="198.333">
+  <object id="4" name="Spawn" type="PlayerSpawn" x="24.3333" y="26.3333">
+   <properties>
+    <property name="isActive" type="bool" value="true"/>
+   </properties>
    <point/>
+  </object>
+  <object id="6" name="Skeleton" type="Creature" x="135" y="105.667">
+   <properties>
+    <property name="creature" value="skeleton"/>
+    <property name="isActive" type="bool" value="true"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="7" name="Skeleton" type="Creature" x="233.333" y="44.6667">
+   <properties>
+    <property name="creature" value="skeleton"/>
+    <property name="isActive" type="bool" value="true"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="8" name="Exit Room" type="Trigger" x="176" y="128" width="15.6667" height="15.6667">
+   <properties>
+    <property name="arg1" value="Yeet"/>
+    <property name="function" value="log"/>
+    <property name="isActive" type="bool" value="true"/>
+   </properties>
   </object>
  </objectgroup>
 </map>

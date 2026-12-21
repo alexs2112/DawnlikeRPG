@@ -1,5 +1,6 @@
 import os
 import xml.etree.ElementTree as ET
+from src.creatures.creatureData import CreatureData
 
 class ZoneLoader:
     def __init__(self, filename):
@@ -8,8 +9,9 @@ class ZoneLoader:
 
         self.width = 0
         self.height = 0
-        self.tiles = [] # List of ids of tiles (relative to filename)
-        self.files = [] # List of filename per tile
+        self.tiles = []     # List of ids of tiles (relative to filename)
+        self.files = []     # List of filename per tile
+        self.creatures = [] # List of creatures by name
 
     def load(self):
         with open(self.filepath, "r", encoding="UTF-8") as file:
@@ -33,6 +35,23 @@ class ZoneLoader:
                 id, file = self.relative_tile(base_id, tile_files)
                 self.tiles.append(id)
                 self.files.append(file)
+
+            # Currently do not have a reason to not flatten objects
+            for object in map.findall("objectgroup/object"):
+                if object.get("type") == "Creature":
+
+                    # For now, only do active creatures
+                    creature = None
+                    pos = (-1,-1)
+                    is_active = True
+                    for prop in object.findall("properties/property"):
+                        if prop.get("name") == "creature":
+                            creature = prop.get("value")
+                        elif prop.get("name") == "isActive":
+                            is_active = prop.get("value") == "true"
+                    pos = (float(object.get("x")), float(object.get("y")))
+
+                    self.creatures.append(CreatureData(creature, pos, is_active))
 
     def get_png_from_tsx(self, source):
         # Tileset source is relative to map file

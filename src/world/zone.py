@@ -13,10 +13,8 @@ class Zone:
 
         self.player = None
         self.creatures = [] # List of all non-player creatures
-
-        # Temporary
-        self.creatureFactory = get_creature_factory()
-        self.add_creature(self.creatureFactory.enemy(), self.width-3, self.height-3)
+        self.creature_factory = get_creature_factory()
+        self.spawn_creatures()
 
     def get_creatures(self):
         return [self.player] + self.creatures
@@ -55,6 +53,13 @@ class Zone:
             if c.tile == tile:
                 return c
         return None
+
+    def spawn_creatures(self):
+        for data in self.data.creatures:
+            c = self.creature_factory.creature_by_name(data.creature)
+            tx = int(data.pos[0] / TILE_SIZE)
+            ty = int(data.pos[1] / TILE_SIZE)
+            self.add_creature(c, tx, ty)
 
     def add_creature(self, creature, tx, ty):
         self.creatures.append(creature)
