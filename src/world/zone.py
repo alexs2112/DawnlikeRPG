@@ -26,9 +26,14 @@ class Zone:
         _, filename = self.data.get_tile(tx,ty)
         return filename == WALL_FILE
 
+    def tile_by_pos(self, px, py):
+        return (int(px/TILE_SIZE), int(py/TILE_SIZE))
+
+    def pos_by_tile(self, px, py):
+        return (px * TILE_SIZE, py * TILE_SIZE)
+
     def wall_by_pos(self, px, py):
-        x = int(px / TILE_SIZE)
-        y = int(py / TILE_SIZE)
+        x,y = self.tile_by_pos(px,py)
         if x >= self.width or y >= self.height or x < 0 or y < 0:
             return True
         return self.is_wall(x,y)
@@ -57,8 +62,7 @@ class Zone:
     def spawn_creatures(self):
         for data in self.data.creatures:
             c = self.creature_factory.creature_by_name(data.creature)
-            tx = int(data.pos[0] / TILE_SIZE)
-            ty = int(data.pos[1] / TILE_SIZE)
+            tx,ty = self.tile_by_pos(data.pos[0], data.pos[1])
             self.add_creature(c, tx, ty)
 
     def add_creature(self, creature, tx, ty):

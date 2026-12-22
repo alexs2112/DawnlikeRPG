@@ -9,8 +9,6 @@ No AI was used in the making of this toy.
 
 ### TODO LIST
 **Milestones**
-- Zone event triggers
-    - Walking near an enemy triggers combat
 - Mouse controls
 - Combat Overhaul
 - Field of view & memory of what has been seen
@@ -21,9 +19,6 @@ No AI was used in the making of this toy.
 - Account for creature sprite size for collisions, as sprites can have blank space on the sides that should not cause a collision
     - Probably easiest to do a range of sizes for creatures, not strictly the same size as each tile and each other
 - Mouse click to walk
-
-**Combat Mode**
-- Combat ends when all enemies are dead
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette

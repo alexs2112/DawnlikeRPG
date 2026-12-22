@@ -33,3 +33,13 @@ class Camera:
         x = max(min(self.max_width-self.width, pos[0] - self.width // 2), 0)
         y = max(min(self.max_height-self.height, pos[1] - self.height // 2), 0)
         self.pos = (x,y)
+
+    def get_mouse_tile(self, mx, my):
+        x = (mx // TILE_SCALE + self.pos[0]) // TILE_SIZE
+        y = (my // TILE_SCALE + self.pos[1]) // TILE_SIZE
+        return x, y
+
+    def get_tile_pos(self, tx, ty):
+        x = (tx * TILE_SIZE - self.pos[0]) * TILE_SCALE
+        y = (ty * TILE_SIZE - self.pos[1]) * TILE_SCALE
+        return x, y
