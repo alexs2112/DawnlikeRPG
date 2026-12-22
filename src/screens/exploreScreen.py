@@ -1,7 +1,6 @@
 import pygame
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
-from src.screens.combatScreen import CombatScreen
 
 WIDTH = 16
 HEIGHT = 16
@@ -29,7 +28,14 @@ class ExploreScreen(ZoneScreen):
                 if event.key == pygame.K_ESCAPE:
                     return None
                 elif event.key == pygame.K_SPACE:
+                    # TEMP: Testing
+                    from src.screens.combatScreen import CombatScreen
                     return CombatScreen(self.canvas, self.player, self.zone)
+
+        if self.zone.combat_check():
+            from src.screens.combatScreen import CombatScreen
+            return CombatScreen(self.canvas, self.player, self.zone)
+        
         return self
 
     def display(self):

@@ -86,6 +86,10 @@ class CombatScreen(ZoneScreen):
 
                         if self.bump(self.current, new_t):
                             self.current.ap -= 1
+
+                if len(self.zone.creatures) == 0:
+                    from src.screens.exploreScreen import ExploreScreen
+                    return ExploreScreen(self.canvas, self.player, self.zone)
         return self
 
     def display(self):

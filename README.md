@@ -11,9 +11,6 @@ No AI was used in the making of this toy.
 **Milestones**
 - Zone event triggers
     - Walking near an enemy triggers combat
-- NPC AI
-    - Combat AI
-    - Patrolling NPC enemies
 - Mouse controls
 - Combat Overhaul
 - Field of view & memory of what has been seen

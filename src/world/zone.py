@@ -70,3 +70,10 @@ class Zone:
     def remove_creature(self, creature):
         # TODO: This crashes if the player dies lol
         self.creatures.remove(creature)
+
+    def combat_check(self):
+        # If the player is too close to enemies, start combat
+        for c in self.creatures:
+            if abs(self.player.x - c.x) < TILE_SIZE * 3 and abs(self.player.y - c.x < TILE_SIZE * 3):
+                return True
+        return False
