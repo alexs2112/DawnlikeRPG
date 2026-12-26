@@ -18,11 +18,12 @@ No AI was used in the making of this toy.
 - Allow creatures to halfway intersect with walls directly above them to give impression of 3 dimensions
 - Account for creature sprite size for collisions, as sprites can have blank space on the sides that should not cause a collision
     - Probably easiest to do a range of sizes for creatures, not strictly the same size as each tile and each other
-- Mouse click to walk
+- *Stretch Goal*: Mouse click to walk breaks each tile into 4 sub-tiles for smoother movement, rather than pathing along the grid
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette
 - Debug logging
+- Coordinates as tuples rather than two individual values, explode them as necessary
 
 ### Credits
 - [Tiled Map Editor](https://www.mapeditor.org/)

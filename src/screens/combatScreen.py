@@ -1,6 +1,5 @@
 import pygame
-import math
-import numpy as np
+
 import src.main.controls as Controls
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
@@ -20,28 +19,10 @@ class CombatScreen(ZoneScreen):
         creatures = self.zone.get_creatures()
         for c in creatures:
             t = c.tile_at_center()
-            self.move_creature_to_tile(c, t)
+            points = self.move_creature_to_tile(c, t)
+            if points:
+                self.movements[c] = points
         return creatures
-
-    def move_creature_to_tile(self, c, t):
-        tx, ty = t
-        dx = tx * TILE_SIZE
-        dy = ty * TILE_SIZE
-
-        # Absolute distance between creature and target tile
-        dist = math.dist((c.x, c.y), (dx, dy))
-        num_points = math.ceil(dist / MOVEMENT_SPEED)
-        x_points = np.linspace(c.x, dx, num_points)
-        y_points = np.linspace(c.y, dy, num_points)
-        points = list(zip(x_points, y_points))
-
-        # Make sure this path exists and does not path into a wall
-        move_success = c.move_tile(t, self.zone)
-        if move_success and points:
-            self.movements[c] = points
-            return True
-        else:
-            return False
 
     # This will need to be refactored when we implement mouse controls and pathfinding
     def bump(self, c, t):
@@ -55,7 +36,10 @@ class CombatScreen(ZoneScreen):
             return True
 
         # Else, try to move
-        return self.move_creature_to_tile(c,t)
+        points = self.move_creature_to_tile(c,t)
+        if points:
+            self.movements[c] = points
+        return len(points) > 0
 
     def handle(self, events):
         for event in events:
