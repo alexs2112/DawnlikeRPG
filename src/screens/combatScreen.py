@@ -1,6 +1,5 @@
 import pygame
 
-import src.main.controls as Controls
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
@@ -9,20 +8,14 @@ from src.creatures.creature import Stat
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
         super().__init__(canvas, player, zone)
-        self.movements = {}
+        self.movements = {}     # Frame-by-frame moves between tiles
+        self.move_tiles = {}    # List of remaining tiles for a full move
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
         self.current = self.turn_queue.next()
 
     def update(self):
-        creatures = self.zone.get_creatures()
-        for c in creatures:
-            if c in self.movements:
-                nx, ny = self.movements[c].pop(0)
-                c.x = nx
-                c.y = ny
-                if not self.movements[c]:
-                    self.movements.pop(c, None)
+        self.update_movements()
 
     def handle(self, events):
         for event in events:
@@ -35,24 +28,14 @@ class CombatScreen(ZoneScreen):
                     from src.screens.exploreScreen import ExploreScreen
                     return ExploreScreen(self.canvas, self.player, self.zone)
 
-                # If we control the creature (currently: Always)
                 elif event.key == pygame.K_RETURN:
                     self.current = self.turn_queue.next()
                     self.current.ap = self.current.get(Stat.MAX_AP)
 
-                elif event.key in Controls.MOVEMENT:
-                    if self.current.ap > 0:
-                        if event.key in Controls.LEFT:
-                            new_t = (self.current.tile[0] - 1, self.current.tile[1])
-                        elif event.key in Controls.RIGHT:
-                            new_t = (self.current.tile[0] + 1, self.current.tile[1])
-                        elif event.key in Controls.UP:
-                            new_t = (self.current.tile[0], self.current.tile[1] - 1)
-                        elif event.key in Controls.DOWN:
-                            new_t = (self.current.tile[0], self.current.tile[1] + 1)
-
-                        if self.bump(self.current, new_t):
-                            self.current.ap -= 1
+                elif event.key == pygame.K_m:
+                    if self.current.ap > 0 or self.current.movement_left > 0:
+                        from src.screens.combatMoveScreen import CombatMoveScreen
+                        return CombatMoveScreen(self)
 
                 if len(self.zone.creatures) == 0:
                     from src.screens.exploreScreen import ExploreScreen
@@ -104,6 +87,7 @@ class CombatScreen(ZoneScreen):
                 self.draw("gui.png", (0,16), (x + i*48, y), (fontSize,fontSize))
             else:
                 self.draw("gui.png", (16,16), (x + i*48, y), (fontSize,fontSize))
+        self.write(f"MOVE: {self.current.movement_left}", 32, (x + self.current.get(Stat.MAX_AP) * 48 + 16, y + 8))
         y += fontSize + 16
         return x, y
 
@@ -117,3 +101,20 @@ class CombatScreen(ZoneScreen):
             y += fontSize
             self.write(c.name, fontSize, (x,y), LIGHTGRAY)
         return x, y + fontSize
+
+    def update_movements(self):
+        creatures = self.zone.get_creatures()
+        for c in creatures:
+            if c in self.movements:
+                c.x, c.y = self.movements[c].pop(0)
+                if not self.movements[c]:
+                    self.movements.pop(c, None)
+
+            if c not in self.movements:
+                if c in self.move_tiles:
+                    self.movements[c] = self.move_creature_to_tile(c, self.move_tiles[c].pop(0))
+                    if not self.move_tiles[c]:
+                        self.move_tiles.pop(c, None)
+
+    def add_movement_path(self, creature, tilepath):
+        self.move_tiles[creature] = tilepath

@@ -17,6 +17,7 @@ No AI was used in the making of this toy.
 - Actions: Move, Attack, Skill
 - Movement: Use AP to gain several movement points (1 AP ~ 3 tiles)
     - Proper AP calculations: Mousing over tiles will show how much AP it costs to move to and how much movement is left over
+    - Clicking an enemy will move in range of them and perform a weapon attack if possible
 - Attack: Weapon attack an enemy in range
     - Bump-attack animations
 - Skill: Basic skills that go on cooldown, no resource cost?

@@ -40,6 +40,6 @@ class ZoneScreen(Screen):
         else:
             return []
 
-    def pathfind_to_mouse(self, creature):
-        mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
-        return find_path(self.zone, creature.tile, mouse_tile)
+    def pathfind_to_tile(self, creature, tile):
+        # Slightly nicer wrapper
+        return find_path(self.zone, creature.tile, tile)

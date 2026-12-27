@@ -43,9 +43,10 @@ class ExploreScreen(ZoneScreen):
                     return CombatScreen(self.canvas, self.player, self.zone)
 
             elif event.type == pygame.MOUSEBUTTONDOWN :
-                if event.button == 3:
+                if event.button == 1:
                     self.player.tile = self.zone.tile_by_pos(self.player.x, self.player.y)
-                    self.player_path = self.pathfind_to_mouse(self.player)
+                    mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
+                    self.player_path = self.pathfind_to_tile(self.player, mouse_tile)
 
         if self.zone.combat_check():
             self.reset_mouse()
@@ -57,6 +58,7 @@ class ExploreScreen(ZoneScreen):
     def display(self):
         super().display()
 
+        # TODO: Somewhat duplicated code between this and combatMoveScreen
         for i in range(len(self.player_path)):
             tile = self.player_path[i]
             px, py = self.camera.get_tile_pos(*tile)
