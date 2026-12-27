@@ -57,18 +57,7 @@ class ExploreScreen(ZoneScreen):
 
     def display(self):
         super().display()
-
-        # TODO: Somewhat duplicated code between this and combatMoveScreen
-        for i in range(len(self.player_path)):
-            tile = self.player_path[i]
-            px, py = self.camera.get_tile_pos(*tile)
-            sprite = (16,0,5,5)
-            if i == len(self.player_path) - 1:
-                sprite = (16+5,0,5,5)
-
-            sprite_size = TILE_SIZE*TILE_SCALE*0.3
-            offset = TILE_SIZE * TILE_SCALE / 2 - sprite_size / 2
-            self.draw("gui.png", sprite, (px+offset,py+offset), (sprite_size, sprite_size))
+        self.draw_movement_path(self.player_path)
 
     def reset_mouse(self):
         self.player_path = []

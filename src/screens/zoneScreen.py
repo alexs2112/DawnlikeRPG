@@ -1,5 +1,4 @@
 import math
-import pygame
 import numpy as np
 from src.main.constants import *
 from src.main.camera import Camera
@@ -43,3 +42,23 @@ class ZoneScreen(Screen):
     def pathfind_to_tile(self, creature, tile):
         # Slightly nicer wrapper
         return find_path(self.zone, creature.tile, tile)
+
+    def draw_movement_path(self, path, max=-1):
+        for i in range(len(path)):
+            tile = path[i]
+            px, py = self.camera.get_tile_pos(*tile)
+            if max > -1:
+                if i >= max:
+                    sprite = (16+10,0,5,5)  # RED
+                elif i == len(path) - 1:
+                    sprite = (16+5,0,5,5)   # GREEN
+                else:
+                    sprite = (16,0,5,5)     # BLUE
+            else:
+                sprite = (16,0,5,5)         # BLUE
+                if i == len(path) - 1:
+                    sprite = (16+5,0,5,5)   # GREEN
+
+            sprite_size = TILE_SIZE*TILE_SCALE*0.3
+            offset = TILE_SIZE * TILE_SCALE / 2 - sprite_size / 2
+            self.draw("gui.png", sprite, (px+offset,py+offset), (sprite_size, sprite_size))

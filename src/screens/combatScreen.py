@@ -24,6 +24,9 @@ class CombatScreen(ZoneScreen):
         self.path = self.pathfind_to_tile(self.current, self.mouse_tile)[1:]
 
     def handle(self, events):
+        if not self.input_allowed():
+            return self
+
         for event in events:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:    # Temp
@@ -52,21 +55,7 @@ class CombatScreen(ZoneScreen):
     def display(self):
         super().display()
 
-        # TODO: Somewhat duplicated code between this and exploreScreen
-        max_len = self.get_max_path_length()
-        for i in range(len(self.path)):
-            tile = self.path[i]
-            px, py = self.camera.get_tile_pos(*tile)
-            if i < max_len:
-                sprite = (16,0,5,5)
-                if i == len(self.path) - 1:
-                    sprite = (16+5,0,5,5)
-            else:
-                sprite = (16+10,0,5,5)
-
-            sprite_size = TILE_SIZE*TILE_SCALE*0.3
-            offset = TILE_SIZE * TILE_SCALE / 2 - sprite_size / 2
-            self.draw("gui.png", sprite, (px+offset,py+offset), (sprite_size, sprite_size))
+        self.draw_paths()
 
         # Right Side:
         x = 10 * TILE_SIZE * TILE_SCALE + 16
@@ -83,6 +72,9 @@ class CombatScreen(ZoneScreen):
             if points:
                 self.movements[c] = points
         return creatures
+
+    def input_allowed(self):
+        return not (self.movements or self.move_tiles)
 
     # This will need to be refactored when we implement mouse controls and pathfinding
     def bump(self, c, t):
@@ -148,3 +140,13 @@ class CombatScreen(ZoneScreen):
         ap_left = int(remaining / self.current.get(Stat.MOVEMENT))
         movement_left = int(remaining % self.current.get(Stat.MOVEMENT))
         return ap_left, movement_left
+
+    def draw_paths(self):
+        # If no queued movements, follow the mouse
+        if not self.move_tiles:
+            max_len = self.get_max_path_length()
+            self.draw_movement_path(self.path, max_len)
+
+        # Otherwise, show movements
+        for path in self.move_tiles.values():
+            self.draw_movement_path(path)
