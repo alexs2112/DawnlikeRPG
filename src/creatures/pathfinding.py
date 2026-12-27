@@ -17,20 +17,16 @@ def heuristic(start, goal):
 
     return max(dx, dy)
 
-def get_neighbors(zone, tile):
+def get_neighbors(zone, tile, goal):
     x, y = tile
 
     for dx, dy in DIRECTIONS:
         tx = x + dx
         ty = y + dy
 
-        # # Check map boundaries
-        # if not (0 <= tx < zone.width and
-        #         0 <= ty < zone.height):
-        #     continue
-
         # Check destination tile
-        if not zone.can_walk_tile(tx, ty):
+        if (tx,ty) != goal and not zone.can_walk_tile(tx, ty):
+            # If destination is impassable, still make a valid path and move to the tile prior to it
             continue
 
         # Prevent diagonal corner cutting
@@ -59,9 +55,6 @@ def find_path(zone, start, goal):
             0 <= goal[1] < zone.height):
         return []
 
-    if not zone.can_walk_tile(*goal):
-        return []
-
     open_set = []
     heapq.heappush(open_set, (0, 0, start))
 
@@ -72,9 +65,12 @@ def find_path(zone, start, goal):
         _, _, current = heapq.heappop(open_set)
 
         if current == goal:
-            return reconstruct_path(came_from, current)
+            path = reconstruct_path(came_from, current)
+            if not zone.can_walk_tile(*goal):
+                path = path[:-1]
+            return path
 
-        for neighbor in get_neighbors(zone, current):
+        for neighbor in get_neighbors(zone, current, goal):
             tentative_g = g_score[current] + 1
 
             if tentative_g < g_score.get(neighbor, float("inf")):

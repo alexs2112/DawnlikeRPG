@@ -10,6 +10,7 @@ class CombatScreen(ZoneScreen):
         super().__init__(canvas, player, zone)
         self.movements = {}     # Frame-by-frame moves between tiles
         self.move_tiles = {}    # List of remaining tiles for a full move
+        self.to_attack = None   # Creature to attack at the end of movement
         self.mouse_tile = (-1,-1)
         self.path = []          # Path to the current mouse_tile
 
@@ -19,6 +20,7 @@ class CombatScreen(ZoneScreen):
 
     def update(self):
         self.update_movements()
+        self.update_to_attack()
 
         self.mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
         self.path = self.pathfind_to_tile(self.current, self.mouse_tile)[1:]
@@ -42,12 +44,18 @@ class CombatScreen(ZoneScreen):
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     path = self.path[:self.get_max_path_length()]
-                    target = self.can_attack_tile(self.mouse_tile)
+                    target = self.zone.creature_at_tile(self.mouse_tile)
                     if path:
                         self.move_tiles[self.current] = path
                         self.current.ap, self.current.movement_left = self.remaining_after_path(path)
+                        if target:
+                            # Queue the target to attack once movement is done
+                            # TODO: Account for higher range than 1
+                            self.to_attack = target
                     elif target:
-                        self.attack(target)
+                        # Attack if in range
+                        if self.can_attack(target):
+                            self.attack(target)
 
         if len(self.zone.creatures) == 0:
             from src.screens.exploreScreen import ExploreScreen
@@ -79,12 +87,11 @@ class CombatScreen(ZoneScreen):
     def input_allowed(self):
         return not (self.movements or self.move_tiles)
 
-    def can_attack_tile(self, tile):
-        distance = self.zone.tile_distance(self.current.tile, tile)
-        target = self.zone.creature_at_tile(tile)
+    def can_attack(self, target):
+        distance = self.zone.tile_distance(self.current.tile, target.tile)
         if target and distance <= self.current.get(Stat.RANGE) and self.current.ap >= 1:
-            return target
-        return None
+            return True
+        return False
 
     def attack(self, target):
         self.current.attack(target)
@@ -131,6 +138,12 @@ class CombatScreen(ZoneScreen):
                     self.movements[c] = self.move_creature_to_tile(c, self.move_tiles[c].pop(0))
                     if not self.move_tiles[c]:
                         self.move_tiles.pop(c, None)
+
+    def update_to_attack(self):
+        if self.to_attack and not (self.movements or self.move_tiles):
+            if self.can_attack(self.to_attack):
+                self.attack(self.to_attack)
+            self.to_attack = None
 
     def get_max_path_length(self):
         return self.current.ap * self.current.get(Stat.MOVEMENT) + self.current.movement_left
