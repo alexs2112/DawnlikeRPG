@@ -1,5 +1,6 @@
 import pygame
 from src.main.constants import *
+from src.creatures.creature import Alignment
 from src.sprites.tileHandler import get_tile_handler
 
 class Camera:
@@ -26,6 +27,8 @@ class Camera:
         for c in self.zone.get_creatures():
             self.surface.blit(c.get_sprite(), (c.x - self.pos[0], c.y - self.pos[1]))
 
+        self.highlight_mouse_creature()
+
     def get_scaled(self):
         return pygame.transform.scale(self.surface, (self.scaled_width, self.scaled_height))
 
@@ -43,3 +46,30 @@ class Camera:
         x = (tx * TILE_SIZE - self.pos[0]) * TILE_SCALE
         y = (ty * TILE_SIZE - self.pos[1]) * TILE_SCALE
         return x, y
+
+    def highlight_mouse_creature(self):
+        mouse_tile = self.get_mouse_tile(*pygame.mouse.get_pos())
+        for c in self.zone.get_creatures():
+            if c.tile == mouse_tile:
+                if c.alignment == Alignment.PLAYER:
+                    colour = GREEN
+                elif c.alignment == Alignment.ENEMY:
+                    colour = RED
+                else:
+                    colour = CYAN
+                
+                highlight = self.get_highlight(c.get_sprite(), colour)
+                self.surface.blit(highlight, (c.x - self.pos[0] - 1, c.y - self.pos[1] - 1))
+
+    def get_highlight(self, sprite, colour):
+        w,h = sprite.get_size()
+        padded = pygame.Surface((w+2,h+2), pygame.SRCALPHA)
+        padded.blit(sprite, (1,1))
+
+        mask = pygame.mask.from_surface(padded)
+        outline = mask.outline()
+        outline_surface = pygame.Surface((w+2,h+2), pygame.SRCALPHA)
+
+        for x, y in outline:
+            outline_surface.set_at((x, y), colour)
+        return outline_surface
