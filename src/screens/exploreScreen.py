@@ -13,8 +13,6 @@ class ExploreScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
         super().__init__(canvas, player, zone)
 
-        self.clicked_tile = (-1,-1)
-
         self.player_path = []           # Tiles for the player to follow
         self.player_movement_queue = [] # Steps to the next tile
 
@@ -46,18 +44,18 @@ class ExploreScreen(ZoneScreen):
 
             elif event.type == pygame.MOUSEBUTTONDOWN :
                 if event.button == 3:
-                    self.player_pathfind()
+                    self.player.tile = self.zone.tile_by_pos(self.player.x, self.player.y)
+                    self.player_path = self.pathfind_to_mouse(self.player)
 
-        # if self.zone.combat_check():
-        #     self.reset_mouse()
-        #     from src.screens.combatScreen import CombatScreen
-        #     return CombatScreen(self.canvas, self.player, self.zone)
+        if self.zone.combat_check():
+            self.reset_mouse()
+            from src.screens.combatScreen import CombatScreen
+            return CombatScreen(self.canvas, self.player, self.zone)
 
         return self
 
     def display(self):
         super().display()
-        px, py = self.camera.get_tile_pos(*self.clicked_tile)
 
         for i in range(len(self.player_path)):
             tile = self.player_path[i]
@@ -71,14 +69,8 @@ class ExploreScreen(ZoneScreen):
             self.draw("gui.png", sprite, (px+offset,py+offset), (sprite_size, sprite_size))
 
     def reset_mouse(self):
-        self.clicked_tile = (-1,-1)
         self.player_path = []
         self.player_movement_queue = []
-
-    def player_pathfind(self):
-        self.player.tile = self.zone.tile_by_pos(self.player.x, self.player.y)
-        self.clicked_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
-        self.player_path = find_path(self.zone, self.player.tile, self.clicked_tile)
 
     def update_player_movement(self):
         if self.player_movement_queue:
@@ -87,6 +79,3 @@ class ExploreScreen(ZoneScreen):
         if not self.player_movement_queue:
             if self.player_path:
                 self.player_movement_queue = self.move_creature_to_tile(self.player, self.player_path.pop(0))
-
-        if not (self.player_movement_queue or self.player_path):
-            self.clicked_tile = (-1,-1)

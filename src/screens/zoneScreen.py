@@ -1,8 +1,10 @@
 import math
+import pygame
 import numpy as np
 from src.main.constants import *
 from src.main.camera import Camera
 from src.screens.screen import Screen
+from src.creatures.pathfinding import find_path
 
 class ZoneScreen(Screen):
     def __init__(self, canvas, player, zone):
@@ -37,3 +39,7 @@ class ZoneScreen(Screen):
             return points
         else:
             return []
+
+    def pathfind_to_mouse(self, creature):
+        mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
+        return find_path(self.zone, creature.tile, mouse_tile)

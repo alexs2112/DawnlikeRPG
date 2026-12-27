@@ -14,32 +14,15 @@ class CombatScreen(ZoneScreen):
         self.turn_queue = TurnQueue(creatures)
         self.current = self.turn_queue.next()
 
-    def arrange_creatures(self):
-        # Place each creature from their current absolute position onto the tile they are nearest to
+    def update(self):
         creatures = self.zone.get_creatures()
         for c in creatures:
-            t = c.tile_at_center()
-            points = self.move_creature_to_tile(c, t)
-            if points:
-                self.movements[c] = points
-        return creatures
-
-    # This will need to be refactored when we implement mouse controls and pathfinding
-    def bump(self, c, t):
-        # If creature in space, attack them
-        other = self.zone.creature_at_tile(t)
-        if other:
-            c.attack(other)
-            if other.hp <= 0:
-                self.zone.remove_creature(other)
-                self.turn_queue.remove(other)
-            return True
-
-        # Else, try to move
-        points = self.move_creature_to_tile(c,t)
-        if points:
-            self.movements[c] = points
-        return len(points) > 0
+            if c in self.movements:
+                nx, ny = self.movements[c].pop(0)
+                c.x = nx
+                c.y = ny
+                if not self.movements[c]:
+                    self.movements.pop(c, None)
 
     def handle(self, events):
         for event in events:
@@ -84,15 +67,32 @@ class CombatScreen(ZoneScreen):
         x,y = self.draw_current_stats(x,y)
         self.draw_queue(x,y)
 
-    def update(self):
+    def arrange_creatures(self):
+        # Place each creature from their current absolute position onto the tile they are nearest to
         creatures = self.zone.get_creatures()
         for c in creatures:
-            if c in self.movements:
-                nx, ny = self.movements[c].pop(0)
-                c.x = nx
-                c.y = ny
-                if not self.movements[c]:
-                    self.movements.pop(c, None)
+            t = c.tile_at_center()
+            points = self.move_creature_to_tile(c, t)
+            if points:
+                self.movements[c] = points
+        return creatures
+
+    # This will need to be refactored when we implement mouse controls and pathfinding
+    def bump(self, c, t):
+        # If creature in space, attack them
+        other = self.zone.creature_at_tile(t)
+        if other:
+            c.attack(other)
+            if other.hp <= 0:
+                self.zone.remove_creature(other)
+                self.turn_queue.remove(other)
+            return True
+
+        # Else, try to move
+        points = self.move_creature_to_tile(c,t)
+        if points:
+            self.movements[c] = points
+        return len(points) > 0
 
     def draw_current_stats(self, x, y):
         fontSize = 48
