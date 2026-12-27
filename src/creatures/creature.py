@@ -18,6 +18,7 @@ class Stat(Enum):
     MAX_HP = "max_hp"
     MAX_AP = "max_ap"
     DAMAGE = "damage"
+    RANGE = "range"
 
 class Creature:
     def __init__(self, name, sprite):
@@ -45,7 +46,8 @@ class Creature:
             Stat.MOVEMENT: 3,
             Stat.MAX_HP: 1,
             Stat.MAX_AP: 2,
-            Stat.DAMAGE: (0,1)
+            Stat.DAMAGE: (0,1),
+            Stat.RANGE: 1,
         }
         self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
 

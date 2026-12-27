@@ -42,9 +42,12 @@ class CombatScreen(ZoneScreen):
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     path = self.path[:self.get_max_path_length()]
+                    target = self.can_attack_tile(self.mouse_tile)
                     if path:
                         self.move_tiles[self.current] = path
                         self.current.ap, self.current.movement_left = self.remaining_after_path(path)
+                    elif target:
+                        self.attack(target)
 
         if len(self.zone.creatures) == 0:
             from src.screens.exploreScreen import ExploreScreen
@@ -76,22 +79,19 @@ class CombatScreen(ZoneScreen):
     def input_allowed(self):
         return not (self.movements or self.move_tiles)
 
-    # This will need to be refactored when we implement mouse controls and pathfinding
-    def bump(self, c, t):
-        # If creature in space, attack them
-        other = self.zone.creature_at_tile(t)
-        if other:
-            c.attack(other)
-            if other.hp <= 0:
-                self.zone.remove_creature(other)
-                self.turn_queue.remove(other)
-            return True
+    def can_attack_tile(self, tile):
+        distance = self.zone.tile_distance(self.current.tile, tile)
+        target = self.zone.creature_at_tile(tile)
+        if target and distance <= self.current.get(Stat.RANGE) and self.current.ap >= 1:
+            return target
+        return None
 
-        # Else, try to move
-        points = self.move_creature_to_tile(c,t)
-        if points:
-            self.movements[c] = points
-        return len(points) > 0
+    def attack(self, target):
+        self.current.attack(target)
+        if target.hp <= 0:
+            self.zone.remove_creature(target)
+            self.turn_queue.remove(target)
+        self.current.ap -= 1
 
     def draw_current_stats(self, x, y):
         fontSize = 48

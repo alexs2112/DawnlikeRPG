@@ -81,3 +81,9 @@ class Zone:
             if abs(self.player.x - c.x) < TILE_SIZE * 3 and abs(self.player.y - c.x < TILE_SIZE * 3):
                 return True
         return False
+
+    def tile_distance(self, t1, t2):
+        dx = abs(t1[0] - t2[0])
+        dy = abs(t1[1] - t2[1])
+
+        return max(dx, dy)

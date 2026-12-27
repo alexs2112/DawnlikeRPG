@@ -47,19 +47,26 @@ class Camera:
         y = (ty * TILE_SIZE - self.pos[1]) * TILE_SCALE
         return x, y
 
-    def highlight_mouse_creature(self):
+    def get_mouse_creature(self):
         mouse_tile = self.get_mouse_tile(*pygame.mouse.get_pos())
         for c in self.zone.get_creatures():
             if c.tile == mouse_tile:
-                if c.alignment == Alignment.PLAYER:
-                    colour = GREEN
-                elif c.alignment == Alignment.ENEMY:
-                    colour = RED
-                else:
-                    colour = CYAN
-                
-                highlight = self.get_highlight(c.get_sprite(), colour)
-                self.surface.blit(highlight, (c.x - self.pos[0] - 1, c.y - self.pos[1] - 1))
+                return c
+        return None
+
+    def highlight_mouse_creature(self):
+        c = self.get_mouse_creature()
+        if not c:
+            return
+        if c.alignment == Alignment.PLAYER:
+            colour = GREEN
+        elif c.alignment == Alignment.ENEMY:
+            colour = RED
+        else:
+            colour = CYAN
+        
+        highlight = self.get_highlight(c.get_sprite(), colour)
+        self.surface.blit(highlight, (c.x - self.pos[0] - 1, c.y - self.pos[1] - 1))
 
     def get_highlight(self, sprite, colour):
         w,h = sprite.get_size()
