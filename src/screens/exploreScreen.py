@@ -57,6 +57,7 @@ class ExploreScreen(ZoneScreen):
 
     def display(self):
         super().display()
+        self.update_camera(self.player)
         self.draw_movement_path(self.player_path)
 
         self.camera.highlight_mouse_creature(self.canvas)

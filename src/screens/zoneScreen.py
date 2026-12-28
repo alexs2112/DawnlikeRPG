@@ -17,13 +17,6 @@ class ZoneScreen(Screen):
     def display(self):
         super().display()
 
-        self.camera.set_center((self.player.x, self.player.y))
-        self.camera.update()
-        view = self.camera.get_scaled()
-        self.canvas.blit(view, (0,0))
-
-        self.write_recent_messages(64, SCREEN_HEIGHT-48)
-
     def move_creature_to_tile(self, c, t):
         tx, ty = t
         dx = tx * TILE_SIZE
@@ -42,6 +35,14 @@ class ZoneScreen(Screen):
             return points
         else:
             return []
+
+    def update_camera(self, creature):
+        self.camera.set_center((creature.x, creature.y))
+        self.camera.update()
+        view = self.camera.get_scaled()
+        self.canvas.blit(view, (0,0))
+
+        self.write_recent_messages(64, SCREEN_HEIGHT-48)
 
     def pathfind_to_tile(self, creature, tile):
         # Slightly nicer wrapper

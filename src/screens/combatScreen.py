@@ -64,6 +64,7 @@ class CombatScreen(ZoneScreen):
 
     def display(self):
         super().display()
+        self.update_camera(self.current)
 
         self.draw_paths()
         self.draw_attack_indicator()

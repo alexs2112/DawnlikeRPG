@@ -66,7 +66,9 @@ class Camera:
 
         highlight = self.get_highlight(c.get_sprite(), colour)
         highlight = pygame.transform.scale(highlight, (highlight.get_width() * TILE_SCALE, highlight.get_height() * TILE_SCALE))
-        canvas.blit(highlight, (c.x*TILE_SCALE,c.y*TILE_SCALE))
+        x = (c.x - self.pos[0]) * TILE_SCALE
+        y = (c.y - self.pos[1]) * TILE_SCALE
+        canvas.blit(highlight, (x,y))
 
     def get_highlight(self, sprite, colour):
         w,h = sprite.get_size()
