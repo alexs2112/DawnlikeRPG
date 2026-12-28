@@ -10,22 +10,22 @@ No AI was used in the making of this toy.
 ### TODO LIST
 **Milestones**
 - Combat Overhaul
-- Field of view & memory of what has been seen
+- Field of view & memory of what has been seen (store this as a binary string per area)
 - Everything else
 
 **Combat**
 - Actions: Move, Attack, Skill
 - Movement: Use AP to gain several movement points (1 AP ~ 3 tiles)
-    - Proper AP calculations: Mousing over tiles will show how much AP it costs to move to and how much movement is left over
-    - Clicking an enemy will move in range of them and perform a weapon attack if possible
 - Attack: Weapon attack an enemy in range
-    - Bump-attack animations
+- AI: For now, basic AI (run directly at player, attack them if able)
 - Skill: Basic skills that go on cooldown, no resource cost?
     - Basic abilities with animations
     - Special skills that can only be refreshed on rest?
 - UI updates:
     - Turn order shown on left, stats and abilities shown on right
-    - Combat log at bottom of screen, messages fade after a few seconds
+    - Show small sword or something over an enemy to indicate attacking them
+    - Floating damage numbers and healthbars showing under creatures
+    - Bump-attack animations
     - Some sort of message animation plays at the start of combat
 
 **Explore Mode**
@@ -36,6 +36,7 @@ No AI was used in the making of this toy.
 
 **Potential Ideas**
 - Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions
+- Armor: Stat like DOS2, when depleted status effects are 100% effective, otherwise immune. Maybe it regenerates on some enemies after recovering from hard CC to prevent stun-lock?
 
 **Small Things**
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
@@ -49,3 +50,4 @@ No AI was used in the making of this toy.
 - [Tiled Map Editor](https://www.mapeditor.org/)
 - [DawnLike Tileset by DragonDePlatino and DawnBringer](https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181)
 - [BoldPixels Font by Yūki](https://yukipixels.itch.io/boldpixels)
+- [1-bit Pixel Icons by Nikoichu](https://nikoichu.itch.io/pixel-icons)

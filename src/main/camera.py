@@ -27,8 +27,6 @@ class Camera:
         for c in self.zone.get_creatures():
             self.surface.blit(c.get_sprite(), (c.x - self.pos[0], c.y - self.pos[1]))
 
-        self.highlight_mouse_creature()
-
     def get_scaled(self):
         return pygame.transform.scale(self.surface, (self.scaled_width, self.scaled_height))
 
@@ -54,28 +52,30 @@ class Camera:
                 return c
         return None
 
-    def highlight_mouse_creature(self):
+    def highlight_mouse_creature(self, canvas, colour=None):
         c = self.get_mouse_creature()
         if not c:
             return
-        if c.alignment == Alignment.PLAYER:
-            colour = GREEN
-        elif c.alignment == Alignment.ENEMY:
-            colour = RED
-        else:
-            colour = CYAN
-        
+        if not colour:
+            if c.alignment == Alignment.PLAYER:
+                colour = GREEN
+            elif c.alignment == Alignment.ENEMY:
+                colour = RED
+            else:
+                colour = CYAN
+
         highlight = self.get_highlight(c.get_sprite(), colour)
-        self.surface.blit(highlight, (c.x - self.pos[0] - 1, c.y - self.pos[1] - 1))
+        highlight = pygame.transform.scale(highlight, (highlight.get_width() * TILE_SCALE, highlight.get_height() * TILE_SCALE))
+        canvas.blit(highlight, (c.x*TILE_SCALE,c.y*TILE_SCALE))
 
     def get_highlight(self, sprite, colour):
         w,h = sprite.get_size()
-        padded = pygame.Surface((w+2,h+2), pygame.SRCALPHA)
-        padded.blit(sprite, (1,1))
+        padded = pygame.Surface((w,h), pygame.SRCALPHA)
+        padded.blit(sprite)
 
         mask = pygame.mask.from_surface(padded)
         outline = mask.outline()
-        outline_surface = pygame.Surface((w+2,h+2), pygame.SRCALPHA)
+        outline_surface = pygame.Surface((w,h), pygame.SRCALPHA)
 
         for x, y in outline:
             outline_surface.set_at((x, y), colour)

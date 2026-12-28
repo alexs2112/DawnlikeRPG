@@ -69,5 +69,5 @@ class ZoneScreen(Screen):
 
     def write_recent_messages(self, x, y):
         for msg in self.messages.get_recent():
-            self.write(msg, 32, (x,y), LIGHTGRAY)
-            y -= 32
+            self.write(msg, 38, (x,y), WHITE)
+            y -= 38

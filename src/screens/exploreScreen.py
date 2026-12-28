@@ -59,6 +59,8 @@ class ExploreScreen(ZoneScreen):
         super().display()
         self.draw_movement_path(self.player_path)
 
+        self.camera.highlight_mouse_creature(self.canvas)
+
     def reset_mouse(self):
         self.player_path = []
         self.player_movement_queue = []

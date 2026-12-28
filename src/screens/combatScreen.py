@@ -66,6 +66,7 @@ class CombatScreen(ZoneScreen):
         super().display()
 
         self.draw_paths()
+        self.draw_attack_indicator()
 
         # Right Side:
         x = 10 * TILE_SIZE * TILE_SCALE + 16
@@ -103,14 +104,33 @@ class CombatScreen(ZoneScreen):
         fontSize = 48
         self.write(self.current.name, fontSize, (x,y))
         y += fontSize
+        x,y = self.draw_current_ap(x,y)
+        return x, y
 
-        for i in range(self.current.get(Stat.MAX_AP)):
-            if i < self.current.ap:
-                self.draw("gui.png", (0,16), (x + i*48, y), (fontSize,fontSize))
+    def draw_current_ap(self, x, y):
+        max_ap = self.current.get(Stat.MAX_AP)
+
+        if self.input_allowed():
+            path = self.path[:self.get_max_path_length()]
+            rem_ap, rem_move = self.remaining_after_path(path)
+            movement = rem_move
+        else:
+            rem_ap = self.current.ap
+            movement = self.current.movement_left
+
+        for i in range(max_ap):
+            if i < rem_ap:
+                sprite = (0, 16)
+            elif i < self.current.ap:
+                sprite = (16, 16)
             else:
-                self.draw("gui.png", (16,16), (x + i*48, y), (fontSize,fontSize))
-        self.write(f"MOVE: {self.current.movement_left}", 32, (x + self.current.get(Stat.MAX_AP) * 48 + 16, y + 8))
-        y += fontSize + 16
+                sprite = (32, 16)
+
+            self.draw("gui.png", sprite, (x + i * 48, y), (48, 48))
+
+        colour = LIGHTGRAY if self.input_allowed() else WHITE
+        self.write(f"MOVE: {movement}", 32, (x + max_ap * 48 + 16, y + 8), colour)
+        y += 48 + 16
         return x, y
 
     def draw_queue(self, x, y):
@@ -162,3 +182,14 @@ class CombatScreen(ZoneScreen):
         # Otherwise, show movements
         for path in self.move_tiles.values():
             self.draw_movement_path(path)
+
+    def draw_attack_indicator(self):
+        target = self.zone.creature_at_tile(self.mouse_tile)
+        if not target or self.current == target:
+            return
+
+        path = self.path[:self.get_max_path_length()]
+        rem_ap, _ = self.remaining_after_path(path)
+
+        if rem_ap >= 1:
+            self.camera.highlight_mouse_creature(self.canvas, RED)
