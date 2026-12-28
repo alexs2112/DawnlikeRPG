@@ -4,6 +4,7 @@ from src.main.constants import *
 from src.main.camera import Camera
 from src.screens.screen import Screen
 from src.creatures.pathfinding import find_path
+from src.main.messages import get_messages
 
 class ZoneScreen(Screen):
     def __init__(self, canvas, player, zone):
@@ -11,6 +12,7 @@ class ZoneScreen(Screen):
         self.player = player
         self.zone = zone
         self.camera = Camera(zone, SCREEN_WIDTH, SCREEN_HEIGHT)
+        self.messages = get_messages()
 
     def display(self):
         super().display()
@@ -19,6 +21,8 @@ class ZoneScreen(Screen):
         self.camera.update()
         view = self.camera.get_scaled()
         self.canvas.blit(view, (0,0))
+
+        self.write_recent_messages(64, SCREEN_HEIGHT-48)
 
     def move_creature_to_tile(self, c, t):
         tx, ty = t
@@ -62,3 +66,8 @@ class ZoneScreen(Screen):
             sprite_size = TILE_SIZE*TILE_SCALE*0.3
             offset = TILE_SIZE * TILE_SCALE / 2 - sprite_size / 2
             self.draw("gui.png", sprite, (px+offset,py+offset), (sprite_size, sprite_size))
+
+    def write_recent_messages(self, x, y):
+        for msg in self.messages.get_recent():
+            self.write(msg, 32, (x,y), LIGHTGRAY)
+            y -= 32

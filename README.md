@@ -37,6 +37,9 @@ No AI was used in the making of this toy.
 **Potential Ideas**
 - Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions
 
+**Small Things**
+- Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
+
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette
 - Debug logging

@@ -2,6 +2,7 @@ import pygame
 from enum import Enum
 from random import randint
 from src.main.constants import *
+from src.main.messages import get_messages
 
 class State(Enum):
     IDLE = 0
@@ -117,6 +118,6 @@ class Creature:
     def attack(self, other):
         damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1] + 1)
         other.hp -= damage
-        print (f"{self.name} attacks {other.name} for {damage} damage.")
+        get_messages().new_combat(f"{self.name} attacks {other.name} for {damage} damage.")
         if other.hp <= 0:
-            print(f"{other.name} dies.")
+            get_messages().new_combat(f"{other.name} dies.")

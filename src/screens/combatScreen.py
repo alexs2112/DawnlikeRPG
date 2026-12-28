@@ -1,5 +1,4 @@
 import pygame
-
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
