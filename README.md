@@ -18,15 +18,14 @@ No AI was used in the making of this toy.
 - Movement: Use AP to gain several movement points (1 AP ~ 3 tiles)
 - Attack: Weapon attack an enemy in range
 - AI: For now, basic AI (run directly at player, attack them if able)
-- Skill: Basic skills that go on cooldown, no resource cost?
-    - Basic abilities with animations
-    - Special skills that can only be refreshed on rest?
 - UI updates:
     - Turn order shown on left, stats and abilities shown on right
-    - Show small sword or something over an enemy to indicate attacking them
     - Floating damage numbers and healthbars showing under creatures
     - Bump-attack animations
     - Some sort of message animation plays at the start of combat
+- Skill: Basic skills that go on cooldown, no resource cost?
+    - Basic abilities with animations
+    - Special skills that can only be refreshed on rest?
 
 **Explore Mode**
 - Allow creatures to halfway intersect with walls directly above them to give impression of 3 dimensions

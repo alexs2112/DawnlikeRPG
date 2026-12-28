@@ -1,4 +1,5 @@
 from src.creatures.creature import *
+from src.creatures.ai.BaseAI import BaseAI
 from src.sprites.spriteHandler import get_sprite_handler
 
 _creature_factory = None
@@ -19,6 +20,8 @@ class CreatureFactory:
     def player(self):
         s = self.spriteHandler.load_sprite(sx=0, sy=0)
         c = Creature("Player", s)
+        c.set(Stat.MAX_HP, 20)
+        c.set(Stat.DAMAGE, (3,6))
         c.alignment = Alignment.PLAYER
         return c
 
@@ -26,4 +29,7 @@ class CreatureFactory:
         s = self.spriteHandler.load_sprite(sx=0, sy=16)
         c = Creature("Skeleton", s)
         c.set(Stat.SPEED, 15)
+        c.set(Stat.MAX_HP, 10)
+        c.set(Stat.DAMAGE, (2,3))
+        c.ai = BaseAI()
         return c

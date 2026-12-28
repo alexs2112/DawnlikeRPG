@@ -30,6 +30,8 @@ class Creature:
         self.x = 0
         self.y = 0
         self.tile = (-1, -1)    # Coordinates of the tile this creature occupies during combat
+        self.mov_pos = []       # Queued frame-by-frame moves between tiles
+        self.move_tiles = []    # Queued tiles for a pathfinding
 
         # Sprite Values
         self.sprite = sprite
@@ -37,6 +39,7 @@ class Creature:
         self.facing = 0         # 0: Left, 1: Right
 
         # AI Values
+        self.ai = None
         self.alignment = Alignment.ENEMY
 
         # Combat Values
@@ -60,7 +63,11 @@ class Creature:
     def set(self, key, value):
         if key in self.stat:
             self.stat[key] = value
-            return True
+            if key == Stat.MAX_HP:
+                self.hp = value
+            elif key == Stat.MAX_AP:
+                self.ap = value
+            return
         raise KeyError(f"{self.name} - InvalidKey: .set({key}, {value})")
 
     def get_sprite(self):
@@ -110,14 +117,43 @@ class Creature:
         else:
             return False
 
+    def get_max_path_length(self):
+        return self.ap * self.get(Stat.MOVEMENT) + self.movement_left
+
+    def remaining_after_path(self, path):
+        remaining = self.get_max_path_length() - len(path)
+        ap_left = int(remaining / self.get(Stat.MOVEMENT))
+        movement_left = int(remaining % self.get(Stat.MOVEMENT))
+        return ap_left, movement_left
+
+    def queue_movement(self, path):
+        if path:
+            self.move_tiles = path
+            self.ap, self.movement_left = self.remaining_after_path(path)
+
     def tile_at_center(self):
         cx = self.x + TILE_SIZE / 2 - 1
         cy = self.y + TILE_SIZE / 2 - 1
         return int(cx / TILE_SIZE), int(cy / TILE_SIZE)
 
+    def start_turn(self, zone):
+        self.ap = self.get(Stat.MAX_AP)
+        if self.ai:
+            self.ai.start_turn(self, zone)
+
+    def next_turn(self, zone):
+        return self.ai.next_turn(self, zone)
+
+    def can_attack(self, target, zone):
+        distance = zone.tile_distance(self.tile, target.tile)
+        if target and distance <= self.get(Stat.RANGE) and self.ap >= 1:
+            return True
+        return False
+
     def attack(self, other):
-        damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1] + 1)
+        damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1])
         other.hp -= damage
         get_messages().new_combat(f"{self.name} attacks {other.name} for {damage} damage.")
         if other.hp <= 0:
             get_messages().new_combat(f"{other.name} dies.")
+        self.ap -= 1
