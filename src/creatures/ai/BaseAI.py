@@ -24,7 +24,7 @@ class BaseAI:
         if zone.tile_distance(creature.tile, c.tile) == 1:
             # Attack if adjacent
             if creature.can_attack(c, zone):
-                creature.attack(c)
+                creature.queue_attack(c)
                 return True
         else:
             # Move to be adjacent

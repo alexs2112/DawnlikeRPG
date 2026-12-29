@@ -79,5 +79,5 @@ class ZoneLoader:
         return gid - current_gid, current_file
 
     def get_tile(self, x, y):
-        index = y * self.width + x
+        index = int(y * self.width + x)
         return self.tiles[index], self.files[index]

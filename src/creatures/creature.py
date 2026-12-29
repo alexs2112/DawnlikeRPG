@@ -1,8 +1,10 @@
 import pygame
 from enum import Enum
 from random import randint
+from src.creatures.actions.bump_attack import BumpAttack
 from src.main.constants import *
 from src.main.messages import get_messages
+from src.creatures.actions.action_handler import add_action
 
 class State(Enum):
     IDLE = 0
@@ -150,10 +152,13 @@ class Creature:
             return True
         return False
 
-    def attack(self, other):
+    def queue_attack(self, target):
+        add_action(BumpAttack(self, target))
+
+    def attack(self, target):
         damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1])
-        other.hp -= damage
-        get_messages().new_combat(f"{self.name} attacks {other.name} for {damage} damage.")
-        if other.hp <= 0:
-            get_messages().new_combat(f"{other.name} dies.")
+        target.hp -= damage
+        get_messages().new_combat(f"{self.name} attacks {target.name} for {damage} damage.")
+        if target.hp <= 0:
+            get_messages().new_combat(f"{target.name} dies.")
         self.ap -= 1

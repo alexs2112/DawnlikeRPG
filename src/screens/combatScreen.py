@@ -75,7 +75,7 @@ class CombatScreen(ZoneScreen):
                     elif target:
                         # Attack if in range
                         if self.get_current().can_attack(target, self.zone):
-                            self.attack(target)
+                            self.get_current().queue_attack(target)
 
         if len(self.zone.creatures) == 0:
             from src.screens.exploreScreen import ExploreScreen
@@ -115,12 +115,6 @@ class CombatScreen(ZoneScreen):
             if c.move_pos or c.move_tiles:
                 return False
         return True
-
-    def attack(self, target):
-        self.get_current().attack(target)
-        if target.hp <= 0:
-            self.zone.remove_creature(target)
-            self.turn_queue.remove(target)
 
     def draw_current_stats(self, x, y):
         fontSize = 48
@@ -177,7 +171,7 @@ class CombatScreen(ZoneScreen):
     def update_to_attack(self):
         if self.to_attack and not (self.get_current().move_pos or self.get_current().move_tiles):
             if self.get_current().can_attack(self.to_attack, self.zone):
-                self.attack(self.to_attack)
+                self.get_current().queue_attack(self.to_attack)
             self.to_attack = None
 
     def draw_paths(self):
