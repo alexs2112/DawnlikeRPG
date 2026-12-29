@@ -44,6 +44,7 @@ No AI was used in the making of this toy.
 - Make our colour constants fit the DawnBringer palette
 - Debug logging
 - Coordinates as tuples rather than two individual values, explode them as necessary
+- Change combat Movement Queues and Attack Queues to Actions
 
 ### Credits
 - [Tiled Map Editor](https://www.mapeditor.org/)

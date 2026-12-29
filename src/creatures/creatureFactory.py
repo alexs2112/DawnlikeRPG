@@ -1,5 +1,5 @@
 from src.creatures.creature import *
-from src.creatures.ai.BaseAI import BaseAI
+from src.creatures.ai.baseAI import BaseAI
 from src.sprites.spriteHandler import get_sprite_handler
 
 _creature_factory = None

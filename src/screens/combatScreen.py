@@ -3,6 +3,7 @@ from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
 from src.creatures.creature import Stat
+from src.creatures.actions.next_creature import NextCreature
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
@@ -11,11 +12,20 @@ class CombatScreen(ZoneScreen):
         self.mouse_tile = (-1,-1)
         self.path = []          # Path to the current mouse_tile
 
+        self.actions = []       # A list of actions (animations, queued effects) that we wait to finish before proceeding
+
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
         self.current = self.turn_queue.next()
 
     def update(self):
+        for a in self.actions:
+            a.update(self.zone, self.current)
+            if a.frames <= 0:
+                a.kill(self.zone, self.current)
+        self.actions = [a for a in self.actions if a.frames > 0]
+        self.current = self.turn_queue.get()    # TODO: Change self.current to be a method to always pull from self.turn_queue.get()
+
         self.update_movements()
         self.update_to_attack()
 
@@ -25,8 +35,7 @@ class CombatScreen(ZoneScreen):
             if self.current.ai:
                 keep_going = self.current.next_turn(self.zone)
                 if not keep_going:
-                    self.current = self.turn_queue.next()
-                    self.current.start_turn(self.zone)
+                    self.actions.append(NextCreature(FRAMERATE / 2, self.turn_queue))
             else:
                 self.path = self.pathfind_to_tile(self.current, self.mouse_tile)[1:]
 
@@ -92,6 +101,8 @@ class CombatScreen(ZoneScreen):
 
     def input_allowed(self):
         # Make sure there is no queued movements or attacks
+        if self.actions:
+            return False
         if self.to_attack:
             return False
         for c in self.zone.get_creatures():

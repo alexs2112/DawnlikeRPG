@@ -4,6 +4,7 @@ class TurnQueue:
     def __init__(self, creatures):
         self.timer = 1  # Prevent 0 % x = 0
         self.creatures = creatures
+        self.current = None
         self.queue = []
         self.refresh_queue()
 
@@ -15,12 +16,15 @@ class TurnQueue:
                     self.queue.append(c)
         self.timer += steps
 
+    def get(self):
+        return self.current
+
     def next(self):
         # Pop the next creature, refresh the queue if necessary
-        c = self.queue.pop(0)
+        self.current = self.queue.pop(0)
         if len(self.queue) < 10:
             self.refresh_queue()
-        return c
+        return self.current
 
     def remove(self, c):
         self.queue = [x for x in self.queue if x != c]
