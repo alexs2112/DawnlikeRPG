@@ -97,9 +97,9 @@ class CombatScreen(ZoneScreen):
         self.draw_turn_queue(x,y)
 
         # Right Side:
-        x = 10 * TILE_SIZE * TILE_SCALE + 16
-        y = 16
-        x,y = self.draw_current_stats(x,y)
+        x = SCREEN_WIDTH - (5 * TILE_SIZE * TILE_SCALE)
+        y = 0
+        self.draw_current_stats(x,y)
 
     def arrange_creatures(self):
         # Place each creature from their current absolute position onto the tile they are nearest to
@@ -121,37 +121,13 @@ class CombatScreen(ZoneScreen):
         return True
 
     def draw_current_stats(self, x, y):
-        fontSize = 48
-        self.write(self.get_current().name, fontSize, (x,y))
-        y += fontSize
-        x,y = self.draw_current_ap(x,y)
-        return x, y
-
-    def draw_current_ap(self, x, y):
-        max_ap = self.get_current().get(Stat.MAX_AP)
-
         if self.input_allowed():
             path = self.path[:self.get_current().get_max_path_length()]
             rem_ap, rem_move = self.get_current().remaining_after_path(path)
-            movement = rem_move
+            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 3 * TILE_SIZE * TILE_SCALE, ap=rem_ap, movement=rem_move)
         else:
-            rem_ap = self.get_current().ap
-            movement = self.get_current().movement_left
-
-        for i in range(max_ap):
-            if i < rem_ap:
-                sprite = (0, 16)
-            elif i < self.get_current().ap:
-                sprite = (16, 16)
-            else:
-                sprite = (32, 16)
-
-            self.draw("gui.png", sprite, (x + i * 48, y), (48, 48))
-
-        colour = LIGHTGRAY if self.input_allowed() else WHITE
-        self.write(f"MOVE: {movement}", 32, (x + max_ap * 48 + 16, y + 8), colour)
-        y += 48 + 16
-        return x, y
+            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 3 * TILE_SIZE * TILE_SCALE)
+        self.canvas.blit(box, (x,y))
 
     def draw_queue(self, x, y):
         fontSize = 48

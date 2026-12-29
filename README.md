@@ -34,6 +34,7 @@ No AI was used in the making of this toy.
 **Potential Ideas**
 - Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions
 - Armor: Stat like DOS2, when depleted status effects are 100% effective, otherwise immune. Maybe it regenerates on some enemies after recovering from hard CC to prevent stun-lock?
+- Investigate using 32x32 sprites instead, 16x16 is fairly limiting
 
 **Small Things**
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal

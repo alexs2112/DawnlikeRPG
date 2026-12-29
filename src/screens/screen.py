@@ -26,15 +26,20 @@ class Screen:
     def display(self):
         self.canvas.fill(BLACK)
 
-    def write(self, text, size, pos, colour=(255,255,255)):
+    def write(self, text, size, pos, colour=(255,255,255), new_surface=None):
         if size not in self.fonts:
             font = pygame.font.Font(os.path.join("resources", "fonts", FONT_PATH), size)
         else:
             font = self.fonts[size]
         text = font.render(text, False, colour)
-        self.canvas.blit(text, pos) 
 
-    def draw(self, filename, src, dest, dimensions):
+        if not new_surface:
+            new_surface = self.canvas
+        new_surface.blit(text, pos)
+
+        return text.get_width(), text.get_height()
+
+    def draw(self, filename, src, dest, dimensions, new_surface=None):
         # src: (x,y) or (x,y,w,h)
         # dest: (pos_x, pos_y)
         # dimensions: (width, height)
@@ -52,4 +57,7 @@ class Screen:
             subsurface = image.subsurface(x,y,w,h)
             self.cache[name] = subsurface
         scaled = pygame.transform.scale(subsurface, dimensions)
-        self.canvas.blit(scaled, dest)
+
+        if not new_surface:
+            new_surface = self.canvas
+        new_surface.blit(scaled, dest)
