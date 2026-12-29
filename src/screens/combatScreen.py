@@ -4,6 +4,7 @@ from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
 from src.creatures.creature import Stat
 from src.creatures.actions.next_creature import NextCreature
+from src.creatures.actions.action_handler import get_action_handler
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
@@ -12,7 +13,7 @@ class CombatScreen(ZoneScreen):
         self.mouse_tile = (-1,-1)
         self.path = []          # Path to the current mouse_tile
 
-        self.actions = []       # A list of actions (animations, queued effects) that we wait to finish before proceeding
+        self.action_handler = get_action_handler()
 
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
@@ -22,22 +23,25 @@ class CombatScreen(ZoneScreen):
         return self.turn_queue.get()
 
     def update(self):
-        for a in self.actions:
-            a.update(self.zone, self.get_current())
-            if a.frames <= 0:
-                a.kill(self.zone, self.get_current())
-        self.actions = [a for a in self.actions if a.frames > 0]
+        # Update all actions
+        self.action_handler.update(self.zone, self.get_current())
+
+        # Update creatures that have died
+        for c in self.zone.get_creatures():
+            if c.hp <= 0:
+                self.zone.remove_creature(c)
+                self.turn_queue.remove(c)
 
         self.update_movements()
         self.update_to_attack()
 
+        # Update mouse
         self.mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
-
         if self.input_allowed():
             if self.get_current().ai:
                 keep_going = self.get_current().next_turn(self.zone)
                 if not keep_going:
-                    self.actions.append(NextCreature(FRAMERATE / 2, self.turn_queue))
+                    self.action_handler.add_action(NextCreature(FRAMERATE / 2, self.turn_queue))
             else:
                 self.path = self.pathfind_to_tile(self.get_current(), self.mouse_tile)[1:]
 
@@ -103,7 +107,7 @@ class CombatScreen(ZoneScreen):
 
     def input_allowed(self):
         # Make sure there is no queued movements or attacks
-        if self.actions:
+        if not self.action_handler.empty():
             return False
         if self.to_attack:
             return False
