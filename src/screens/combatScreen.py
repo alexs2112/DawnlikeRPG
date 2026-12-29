@@ -16,15 +16,17 @@ class CombatScreen(ZoneScreen):
 
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
-        self.current = self.turn_queue.next()
+        self.turn_queue.next()
+
+    def get_current(self):
+        return self.turn_queue.get()
 
     def update(self):
         for a in self.actions:
-            a.update(self.zone, self.current)
+            a.update(self.zone, self.get_current())
             if a.frames <= 0:
-                a.kill(self.zone, self.current)
+                a.kill(self.zone, self.get_current())
         self.actions = [a for a in self.actions if a.frames > 0]
-        self.current = self.turn_queue.get()    # TODO: Change self.current to be a method to always pull from self.turn_queue.get()
 
         self.update_movements()
         self.update_to_attack()
@@ -32,12 +34,12 @@ class CombatScreen(ZoneScreen):
         self.mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
 
         if self.input_allowed():
-            if self.current.ai:
-                keep_going = self.current.next_turn(self.zone)
+            if self.get_current().ai:
+                keep_going = self.get_current().next_turn(self.zone)
                 if not keep_going:
                     self.actions.append(NextCreature(FRAMERATE / 2, self.turn_queue))
             else:
-                self.path = self.pathfind_to_tile(self.current, self.mouse_tile)[1:]
+                self.path = self.pathfind_to_tile(self.get_current(), self.mouse_tile)[1:]
 
     def handle(self, events):
         if not self.input_allowed():
@@ -52,23 +54,23 @@ class CombatScreen(ZoneScreen):
                     return ExploreScreen(self.canvas, self.player, self.zone)
 
                 elif event.key == pygame.K_RETURN:
-                    self.current = self.turn_queue.next()
-                    self.current.start_turn(self.zone)
+                    self.turn_queue.next()
+                    self.get_current().start_turn(self.zone)
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
-                    path = self.path[:self.current.get_max_path_length()]
+                    path = self.path[:self.get_current().get_max_path_length()]
                     target = self.zone.creature_at_tile(self.mouse_tile)
                     if path:
-                        self.current.move_tiles = path
-                        self.current.ap, self.current.movement_left = self.current.remaining_after_path(path)
+                        self.get_current().move_tiles = path
+                        self.get_current().ap, self.get_current().movement_left = self.get_current().remaining_after_path(path)
                         if target:
                             # Queue the target to attack once movement is done
                             # TODO: Account for higher range than 1
                             self.to_attack = target
                     elif target:
                         # Attack if in range
-                        if self.current.can_attack(target, self.zone):
+                        if self.get_current().can_attack(target, self.zone):
                             self.attack(target)
 
         if len(self.zone.creatures) == 0:
@@ -79,7 +81,7 @@ class CombatScreen(ZoneScreen):
 
     def display(self):
         super().display()
-        self.update_camera(self.current)
+        self.update_camera(self.get_current())
 
         self.draw_paths()
         self.draw_attack_indicator()
@@ -111,33 +113,33 @@ class CombatScreen(ZoneScreen):
         return True
 
     def attack(self, target):
-        self.current.attack(target)
+        self.get_current().attack(target)
         if target.hp <= 0:
             self.zone.remove_creature(target)
             self.turn_queue.remove(target)
 
     def draw_current_stats(self, x, y):
         fontSize = 48
-        self.write(self.current.name, fontSize, (x,y))
+        self.write(self.get_current().name, fontSize, (x,y))
         y += fontSize
         x,y = self.draw_current_ap(x,y)
         return x, y
 
     def draw_current_ap(self, x, y):
-        max_ap = self.current.get(Stat.MAX_AP)
+        max_ap = self.get_current().get(Stat.MAX_AP)
 
         if self.input_allowed():
-            path = self.path[:self.current.get_max_path_length()]
-            rem_ap, rem_move = self.current.remaining_after_path(path)
+            path = self.path[:self.get_current().get_max_path_length()]
+            rem_ap, rem_move = self.get_current().remaining_after_path(path)
             movement = rem_move
         else:
-            rem_ap = self.current.ap
-            movement = self.current.movement_left
+            rem_ap = self.get_current().ap
+            movement = self.get_current().movement_left
 
         for i in range(max_ap):
             if i < rem_ap:
                 sprite = (0, 16)
-            elif i < self.current.ap:
+            elif i < self.get_current().ap:
                 sprite = (16, 16)
             else:
                 sprite = (32, 16)
@@ -153,7 +155,7 @@ class CombatScreen(ZoneScreen):
         fontSize = 48
         self.write("Turn Order:", fontSize, (x,y))
         y += fontSize
-        self.write(self.current.name, fontSize, (x,y), GREEN)
+        self.write(self.get_current().name, fontSize, (x,y), GREEN)
 
         for c in self.turn_queue.queue:
             y += fontSize
@@ -169,15 +171,15 @@ class CombatScreen(ZoneScreen):
                 c.move_pos = self.move_creature_to_tile(c, c.move_tiles.pop(0))
 
     def update_to_attack(self):
-        if self.to_attack and not (self.current.move_pos or self.current.move_tiles):
-            if self.current.can_attack(self.to_attack, self.zone):
+        if self.to_attack and not (self.get_current().move_pos or self.get_current().move_tiles):
+            if self.get_current().can_attack(self.to_attack, self.zone):
                 self.attack(self.to_attack)
             self.to_attack = None
 
     def draw_paths(self):
         # If no queued movements, follow the mouse
         if self.input_allowed():
-            max_len = self.current.get_max_path_length()
+            max_len = self.get_current().get_max_path_length()
             self.draw_movement_path(self.path, max_len)
 
         # Otherwise, show movements
@@ -188,11 +190,11 @@ class CombatScreen(ZoneScreen):
 
     def draw_attack_indicator(self):
         target = self.zone.creature_at_tile(self.mouse_tile)
-        if not target or self.current == target:
+        if not target or self.get_current() == target:
             return
 
-        path = self.path[:self.current.get_max_path_length()]
-        rem_ap, _ = self.current.remaining_after_path(path)
+        path = self.path[:self.get_current().get_max_path_length()]
+        rem_ap, _ = self.get_current().remaining_after_path(path)
 
         if rem_ap >= 1:
             self.camera.highlight_mouse_creature(self.canvas, RED)
