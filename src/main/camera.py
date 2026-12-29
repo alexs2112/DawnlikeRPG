@@ -35,6 +35,11 @@ class Camera:
         y = max(min(self.max_height-self.height, pos[1] - self.height // 2), 0)
         self.pos = (x,y)
 
+    def get_pos(self, sx, sy):
+        x = (sx - self.pos[0]) * TILE_SCALE
+        y = (sy - self.pos[1]) * TILE_SCALE
+        return x, y
+
     def get_mouse_tile(self, mx, my):
         x = (mx // TILE_SCALE + self.pos[0]) // TILE_SIZE
         y = (my // TILE_SCALE + self.pos[1]) // TILE_SIZE
@@ -66,8 +71,7 @@ class Camera:
 
         highlight = self.get_highlight(c.get_sprite(), colour)
         highlight = pygame.transform.scale(highlight, (highlight.get_width() * TILE_SCALE, highlight.get_height() * TILE_SCALE))
-        x = (c.x - self.pos[0]) * TILE_SCALE
-        y = (c.y - self.pos[1]) * TILE_SCALE
+        x, y = self.get_pos(c.x, c.y)
         canvas.blit(highlight, (x,y))
 
     def get_highlight(self, sprite, colour):

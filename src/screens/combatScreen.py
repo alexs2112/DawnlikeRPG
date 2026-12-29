@@ -74,6 +74,7 @@ class CombatScreen(ZoneScreen):
 
         self.draw_paths()
         self.draw_attack_indicator()
+        self.draw_healthbars()
 
         # Right Side:
         x = 10 * TILE_SIZE * TILE_SCALE + 16
@@ -184,3 +185,15 @@ class CombatScreen(ZoneScreen):
 
         if rem_ap >= 1:
             self.camera.highlight_mouse_creature(self.canvas, RED)
+
+    def draw_healthbars(self):
+        for c in self.zone.get_creatures():
+            x,y = self.camera.get_pos(c.x, c.y)
+            y += (TILE_SIZE - 3) * TILE_SCALE   # Healthbar is 4px tall
+            self.draw("gui.png", (32,0,16,4), (x,y), (16*TILE_SCALE, 4*TILE_SCALE))
+            x += TILE_SCALE     # 1px border
+            y += TILE_SCALE
+            max_x = 14 * TILE_SCALE
+            ratio = c.hp / c.get(Stat.MAX_HP)
+            length = max_x * ratio
+            pygame.draw.rect(self.canvas, RED, (x, y, length, 2 * TILE_SCALE))
