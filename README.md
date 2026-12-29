@@ -20,9 +20,7 @@ No AI was used in the making of this toy.
 - AI: For now, basic AI (run directly at player, attack them if able)
 - UI updates:
     - Turn order shown on left, stats and abilities shown on right
-    - Floating damage numbers and healthbars showing under creatures
-    - Bump-attack animations
-    - Some sort of message animation plays at the start of combat
+    - Some sort of message animation plays at the start and end of combat
 - Skill: Basic skills that go on cooldown, no resource cost?
     - Basic abilities with animations
     - Special skills that can only be refreshed on rest?
@@ -39,6 +37,7 @@ No AI was used in the making of this toy.
 
 **Small Things**
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
+- Floating damage numbers
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette

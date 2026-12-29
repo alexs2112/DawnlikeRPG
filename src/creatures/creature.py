@@ -139,6 +139,7 @@ class Creature:
         return int(cx / TILE_SIZE), int(cy / TILE_SIZE)
 
     def start_turn(self, zone):
+        self.movement_left = 0
         self.ap = self.get(Stat.MAX_AP)
         if self.ai:
             self.ai.start_turn(self, zone)

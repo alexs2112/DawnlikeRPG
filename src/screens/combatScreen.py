@@ -2,7 +2,7 @@ import pygame
 from src.main.constants import *
 from src.screens.zoneScreen import ZoneScreen
 from src.creatures.turnQueue import TurnQueue
-from src.creatures.creature import Stat
+from src.creatures.creature import Stat, Alignment
 from src.creatures.actions.next_creature import NextCreature
 from src.creatures.actions.action_handler import get_action_handler
 
@@ -91,11 +91,15 @@ class CombatScreen(ZoneScreen):
         self.draw_attack_indicator()
         self.draw_healthbars()
 
+        # Left Side:
+        x = 2 * TILE_SCALE
+        y = max(0, SCREEN_HEIGHT / 2 - (self.max_displayed_queue() / 2) * 20 * TILE_SCALE) # Try to center it
+        self.draw_turn_queue(x,y)
+
         # Right Side:
         x = 10 * TILE_SIZE * TILE_SCALE + 16
         y = 16
         x,y = self.draw_current_stats(x,y)
-        self.draw_queue(x,y)
 
     def arrange_creatures(self):
         # Place each creature from their current absolute position onto the tile they are nearest to
@@ -208,3 +212,24 @@ class CombatScreen(ZoneScreen):
             ratio = c.hp / c.get(Stat.MAX_HP)
             length = max_x * ratio
             pygame.draw.rect(self.canvas, RED, (x, y, length, 2 * TILE_SCALE))
+
+    def max_displayed_queue(self):
+        return int(SCREEN_HEIGHT / (20 * TILE_SCALE))
+
+    def draw_turn_queue(self, x, y):
+        list = [self.get_current()] + self.turn_queue.queue[:self.max_displayed_queue() - 1]
+        for i in range(len(list)):
+            c = list[i]
+            if i == 0:
+                sprite = (48,0,20,20)     # Gold: Current
+            elif c.alignment == Alignment.PLAYER:
+                sprite = (68,0,20,20)     # Green: Player
+            elif c.alignment == Alignment.ENEMY:
+                sprite = (108,0,20,20)    # Red: Enemy
+            else:
+                sprite = (88,0,20,20)     # Blue: Neutral/Friend
+            self.draw("gui.png", sprite, (x,y), (20*TILE_SCALE, 20*TILE_SCALE))
+            scaled = pygame.transform.scale(c.get_sprite(), (TILE_SIZE * TILE_SCALE, TILE_SIZE * TILE_SCALE))
+            self.canvas.blit(scaled, (x + 2 * TILE_SCALE, y + 2 * TILE_SCALE))
+            y += 20 * TILE_SCALE
+        return x,y
