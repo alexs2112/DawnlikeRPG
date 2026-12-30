@@ -23,7 +23,6 @@ No AI was used in the making of this toy.
     - Some sort of message animation plays at the start and end of combat
 - Skill: Basic skills that go on cooldown, no resource cost?
     - Basic abilities with animations
-    - Special skills that can only be refreshed on rest?
 
 **Explore Mode**
 - Allow creatures to halfway intersect with walls directly above them to give impression of 3 dimensions
@@ -32,7 +31,7 @@ No AI was used in the making of this toy.
 - *Stretch Goal*: Mouse click to walk breaks each tile into 4 sub-tiles for smoother movement, rather than pathing along the grid
 
 **Potential Ideas**
-- Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions
+- Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions, refresh more powerful skills
 - Armor: Stat like DOS2, when depleted status effects are 100% effective, otherwise immune. Maybe it regenerates on some enemies after recovering from hard CC to prevent stun-lock?
 - Investigate using 32x32 sprites instead, 16x16 is fairly limiting
 
@@ -45,6 +44,7 @@ No AI was used in the making of this toy.
 - Debug logging
 - Coordinates as tuples rather than two individual values, explode them as necessary
 - Change combat Movement Queues and Attack Queues to Actions
+- Fix filename consistency... why did I make some camelCase and some snake_case?
 
 ### Credits
 - [Tiled Map Editor](https://www.mapeditor.org/)

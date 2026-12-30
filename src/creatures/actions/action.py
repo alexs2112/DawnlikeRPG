@@ -10,3 +10,7 @@ class Action:
 
     def kill(self, zone, creature):
         pass
+
+    def get_sprite(self):
+        # return sprite, (pos)
+        return None, (-1,-1)

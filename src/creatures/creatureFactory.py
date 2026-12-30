@@ -1,6 +1,7 @@
 from src.creatures.creature import *
 from src.creatures.ai.baseAI import BaseAI
 from src.sprites.spriteHandler import get_sprite_handler
+from src.creatures.skills.skillFactory import get_skill_factory
 
 _creature_factory = None
 def get_creature_factory():
@@ -23,6 +24,7 @@ class CreatureFactory:
         c.set(Stat.MAX_HP, 20)
         c.set(Stat.DAMAGE, (3,6))
         c.alignment = Alignment.PLAYER
+        c.add_skill(get_skill_factory().combust())
         return c
 
     def skeleton(self):

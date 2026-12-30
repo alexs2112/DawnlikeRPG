@@ -23,6 +23,10 @@ class Stat(Enum):
     DAMAGE = "damage"
     RANGE = "range"
 
+    STR = "str"
+    DEX = "dex"
+    INT = "int"
+
 class Creature:
     def __init__(self, name, sprite):
         # General Values
@@ -54,8 +58,13 @@ class Creature:
             Stat.MAX_AP: 2,
             Stat.DAMAGE: (0,1),
             Stat.RANGE: 1,
+
+            Stat.STR: 5,
+            Stat.DEX: 5,
+            Stat.INT: 5,
         }
         self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
+        self.skills = []
 
     def get(self, value):
         if value in self.stat:
@@ -77,6 +86,9 @@ class Creature:
             return pygame.transform.flip(self.sprite.get(), True, False)
         else:
             return self.sprite.get()
+
+    def add_skill(self, skill):
+        self.skills.append(skill)
 
     def move(self, dx, dy, zone):
         # Get coordinates for all four corners of the sprite
@@ -141,6 +153,8 @@ class Creature:
     def start_turn(self, zone):
         self.movement_left = 0
         self.ap = self.get(Stat.MAX_AP)
+        for s in self.skills:
+            s.update()
         if self.ai:
             self.ai.start_turn(self, zone)
 
@@ -158,8 +172,14 @@ class Creature:
 
     def attack(self, target):
         damage = randint(self.get(Stat.DAMAGE)[0], self.get(Stat.DAMAGE)[1])
-        target.hp -= damage
-        get_messages().new_combat(f"{self.name} attacks {target.name} for {damage} damage.")
-        if target.hp <= 0:
-            get_messages().new_combat(f"{target.name} dies.")
         self.ap -= 1
+        get_messages().new_combat(f"{self.name} attacks {target.name}.")
+        target.take_damage(damage)
+
+    def take_damage(self, value):
+        self.hp -= value
+        get_messages().new_combat(f"{self.name} takes {value} damage.")
+        if self.hp <= 0:
+            get_messages().new_combat(f"{self.name} dies.")
+
+

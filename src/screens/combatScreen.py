@@ -5,6 +5,7 @@ from src.creatures.turnQueue import TurnQueue
 from src.creatures.creature import Stat, Alignment
 from src.creatures.actions.next_creature import NextCreature
 from src.creatures.actions.action_handler import get_action_handler
+from src.creatures.skills.skillFactory import get_skill_factory
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
@@ -18,6 +19,9 @@ class CombatScreen(ZoneScreen):
         creatures = self.arrange_creatures()
         self.turn_queue = TurnQueue(creatures)
         self.turn_queue.next()
+
+        # TODO: Select this skill through UI, puts you into "Casting Skill" mode, rather than walking/attacking mode
+        self.selected_skill = None
 
     def get_current(self):
         return self.turn_queue.get()
@@ -54,8 +58,10 @@ class CombatScreen(ZoneScreen):
                 if event.key == pygame.K_ESCAPE:    # Temp
                     return None
                 elif event.key == pygame.K_SPACE:   # Temp
-                    from src.screens.exploreScreen import ExploreScreen
-                    return ExploreScreen(self.canvas, self.player, self.zone)
+                    if self.get_current() == self.player:
+                        skill = self.player.skills[0]
+                        if skill.can_select(self.get_current()) and skill.can_use(self.get_current(), self.mouse_tile, self.zone):
+                            skill.use(self.get_current(), self.mouse_tile, self.zone)
 
                 elif event.key == pygame.K_RETURN:
                     self.turn_queue.next()
@@ -86,6 +92,8 @@ class CombatScreen(ZoneScreen):
     def display(self):
         super().display()
         self.update_camera(self.get_current())
+
+        self.draw_actions()
 
         self.draw_paths()
         self.draw_attack_indicator()
@@ -209,3 +217,9 @@ class CombatScreen(ZoneScreen):
             self.canvas.blit(scaled, (x + 2 * TILE_SCALE, y + 2 * TILE_SCALE))
             y += 20 * TILE_SCALE
         return x,y
+
+    def draw_actions(self):
+        for a in self.action_handler.actions:
+            sprite, pos = a.get_sprite()
+            if sprite:
+                self.canvas.blit(sprite, self.camera.get_pos(*pos))

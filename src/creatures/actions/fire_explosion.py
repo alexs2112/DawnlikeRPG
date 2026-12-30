@@ -1,0 +1,28 @@
+from random import randint
+from src.main.constants import TILE_SIZE, FRAMERATE
+from src.creatures.actions.action import Action
+from src.sprites.spriteHandler import get_sprite_handler
+
+# Spawn an explosion on the target tile, dealing damage halfway through the animation
+class FireExplosion(Action):
+    def __init__(self, caster, target, damage_range):
+        super().__init__(FRAMERATE * 0.5)
+        self.max_frames = FRAMERATE * 0.5
+
+        self.caster = caster
+        self.target = target
+        self.damage_range = damage_range
+        self.sprite = get_sprite_handler().load_sprite(0, 0, frame_ms=100, filename="effects.png")
+
+        self.has_damaged = False
+
+    def update(self, zone, creature):
+        self.frames -= 1
+
+        if not self.has_damaged and self.frames <= self.max_frames * 0.8:
+            self.has_damaged = True
+            self.target.take_damage(randint(*self.damage_range))
+
+    def get_sprite(self):
+        x, y = self.target.x, self.target.y
+        return self.sprite.get_scaled(), (x,y)

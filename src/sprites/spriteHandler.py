@@ -14,10 +14,10 @@ class SpriteHandler:
     def __init__(self):
         pass
 
-    def load_sprite(self, sx, sy, width=16, height=16, frames=2, filename="character.png"):
+    def load_sprite(self, sx, sy, width=16, height=16, frames=2, frame_ms=500, filename="character.png"):
         image = pygame.image.load(os.path.join("resources", filename))
         spriteList = []
         for i in range(frames):
             sprite = image.subsurface(sx + width*i, sy, width, height)
             spriteList.append(sprite)
-        return Sprite(spriteList, 500)
+        return Sprite(spriteList, frame_ms)
