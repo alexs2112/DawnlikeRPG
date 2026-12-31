@@ -36,7 +36,6 @@ class Skill:
         if not self.can_use_func:
             return True
         if not self.target_area:
-            get_messages().new_combat(f"No valid target.")      # TEMP
             target_list = [target_tile]
         return self.can_use_func(caster, target_list, zone)
 
@@ -46,6 +45,8 @@ class Skill:
     def use(self, caster, target_tile, zone):
         if not self.target_area:
             target_list = [target_tile]
+        else:
+            target_list = self.target_area.get_tiles(target_tile)
         caster.ap -= self.cost
-        add_action(self.spawn_action_func(caster, target_list, zone))
+        add_action(self.spawn_action_func(caster, target_tile, target_list, zone))
         self.turns_left = self.cooldown

@@ -12,5 +12,6 @@ class Action:
         pass
 
     def get_sprite(self):
+        # Return values should not be scaled
         # return sprite, (pos)
         return None, (-1,-1)

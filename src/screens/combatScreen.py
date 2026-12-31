@@ -5,7 +5,6 @@ from src.creatures.turnQueue import TurnQueue
 from src.creatures.creature import Stat, Alignment
 from src.creatures.actions.next_creature import NextCreature
 from src.creatures.actions.action_handler import get_action_handler
-from src.creatures.skills.skillFactory import get_skill_factory
 
 class CombatScreen(ZoneScreen):
     def __init__(self, canvas, player, zone):
@@ -57,9 +56,11 @@ class CombatScreen(ZoneScreen):
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:    # Temp
                     return None
-                elif event.key == pygame.K_SPACE:   # Temp
+
+                # Temp
+                elif event.key in [pygame.K_1, pygame.K_2] and self.get_current() == self.player:
                     if self.get_current() == self.player:
-                        skill = self.player.skills[0]
+                        skill = self.player.skills[[pygame.K_1, pygame.K_2].index(event.key)]
                         if skill.can_select(self.get_current()) and skill.can_use(self.get_current(), self.mouse_tile, self.zone):
                             skill.use(self.get_current(), self.mouse_tile, self.zone)
 
@@ -222,4 +223,4 @@ class CombatScreen(ZoneScreen):
         for a in self.action_handler.actions:
             sprite, pos = a.get_sprite()
             if sprite:
-                self.canvas.blit(sprite, self.camera.get_pos(*pos))
+                self.canvas.blit(sprite.get_scaled(), self.camera.get_pos(*pos))

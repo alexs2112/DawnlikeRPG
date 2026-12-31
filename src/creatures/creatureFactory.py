@@ -25,6 +25,7 @@ class CreatureFactory:
         c.set(Stat.DAMAGE, (3,6))
         c.alignment = Alignment.PLAYER
         c.add_skill(get_skill_factory().combust())
+        c.add_skill(get_skill_factory().fireball())
         return c
 
     def skeleton(self):
