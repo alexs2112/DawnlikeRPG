@@ -75,7 +75,7 @@ class ZoneScreen(Screen):
             self.write(msg, 38, (x,y), WHITE)
             y -= 38
 
-    # TODO: It makes more sense for this to be its own class
+    # TODO: Refactor this entire ugly-ass function into a class
     def get_creature_box(self, creature, full_width, full_height, **params):
         # width and height are scaled values, we need to edit on a smaller scale first
         width = int(full_width / TILE_SCALE)
@@ -111,7 +111,6 @@ class ZoneScreen(Screen):
         self.draw("gui.png", (80,30,18,18), (4,4), (18,18), surface)
         details_x = TILE_SCALE * 28
         details_y = TILE_SCALE * 6
-
         # Draw some basic stats
         self.draw("gui.png", (16,8,8,8), (6,24), (8,8), surface)
         hp_x = TILE_SCALE * 16
@@ -119,6 +118,20 @@ class ZoneScreen(Screen):
         self.draw("gui.png", (24,8,8,8), (width / 2, 24), (8,8), surface)
         ap_x = TILE_SCALE * (width / 2 + 10)
         ap_y = TILE_SCALE * 26
+
+        # Skill Boxes
+        x = 4
+        y = 36
+        skill_data = []
+        skill_surface = pygame.Surface((width - 8, 10), pygame.SRCALPHA)
+        for i in range(len(creature.skills)):
+            for i in range(math.ceil((width - 8) / 16)):
+                self.draw("gui.png", (96,48,16,10), (i * 16, 0), (16,10), skill_surface)    
+            self.draw("gui.png", (80,48,16,10), (0,0), (16,10), skill_surface)
+            self.draw("gui.png", (112,48,16,10), (width-8-16,0), (16,10), skill_surface)
+            surface.blit(skill_surface, (x,y))
+            skill_data.append((x+3,y+2))
+            y += 11
 
         # Scale before adding text
         surface = pygame.transform.scale(surface, (full_width, full_height))
@@ -150,6 +163,18 @@ class ZoneScreen(Screen):
         w, _ = self.write(f"/{creature.get(Stat.MAX_AP)}", 32, (ap_x,ap_y), WHITE, surface)
         ap_x += w
         self.write(f" ({movement})", 32, (ap_x,ap_y), movement_colour, surface)
+
+        for i in range(len(creature.skills)):
+            s = creature.skills[i]
+            x,y = skill_data[i]
+            if s.turns_left > 0:
+                string = f"{i+1}  {s.name} ({s.turns_left})"
+                colour = GRAY
+            else:
+                string = f"{i+1}  {s.name} ({s.cost} AP, {s.cooldown} CD)"
+                colour = WHITE
+
+            self.write(string, 32, (x*TILE_SCALE,y*TILE_SCALE), colour, surface)
 
         # Scale the box
         return surface

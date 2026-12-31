@@ -30,7 +30,7 @@ class SkillFactory:
         s.can_use_func = has_valid_target
         def spawn_action_func(caster, target_tile, target_list, zone):
             damage = (1 + caster.get(Stat.INT), 3 + caster.get(Stat.INT))
-            return src.creatures.actions.fire_explosion.FireExplosion(caster, target_tile, target_list, damage)
+            return src.creatures.actions.fire_explosion.FireExplosion(caster, target_tile, damage)
         s.spawn_action_func = spawn_action_func
         return s
 

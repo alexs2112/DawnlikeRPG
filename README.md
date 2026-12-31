@@ -39,6 +39,7 @@ No AI was used in the making of this toy.
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
 - Floating damage numbers
 - Projectile collisions, currently they fly towards your target no matter what is in the way
+- Refactor creature details boxes. Right click other non-party creatures to display a limited details box. Only show party details boxes on the side during combat
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette

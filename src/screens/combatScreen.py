@@ -133,9 +133,9 @@ class CombatScreen(ZoneScreen):
         if self.input_allowed():
             path = self.path[:self.get_current().get_max_path_length()]
             rem_ap, rem_move = self.get_current().remaining_after_path(path)
-            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 3 * TILE_SIZE * TILE_SCALE, ap=rem_ap, movement=rem_move)
+            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 6 * TILE_SIZE * TILE_SCALE, ap=rem_ap, movement=rem_move)
         else:
-            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 3 * TILE_SIZE * TILE_SCALE)
+            box = self.get_creature_box(self.get_current(), 5 * TILE_SIZE * TILE_SCALE, 6 * TILE_SIZE * TILE_SCALE)
         self.canvas.blit(box, (x,y))
 
     def draw_queue(self, x, y):
