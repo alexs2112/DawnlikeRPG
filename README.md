@@ -9,20 +9,8 @@ No AI was used in the making of this toy.
 
 ### TODO LIST
 **Milestones**
-- Combat Overhaul
 - Field of view & memory of what has been seen (store this as a binary string per area)
 - Everything else
-
-**Combat**
-- Actions: Move, Attack, Skill
-- Movement: Use AP to gain several movement points (1 AP ~ 3 tiles)
-- Attack: Weapon attack an enemy in range
-- AI: For now, basic AI (run directly at player, attack them if able)
-- UI updates:
-    - Turn order shown on left, stats and abilities shown on right
-    - Some sort of message animation plays at the start and end of combat
-- Skill: Basic skills that go on cooldown, no resource cost?
-    - Basic abilities with animations
 
 **Explore Mode**
 - Allow creatures to halfway intersect with walls directly above them to give impression of 3 dimensions
@@ -40,6 +28,7 @@ No AI was used in the making of this toy.
 - Floating damage numbers
 - Projectile collisions, currently they fly towards your target no matter what is in the way
 - Refactor creature details boxes. Right click other non-party creatures to display a limited details box. Only show party details boxes on the side during combat
+- Animate the start and stop of combat (message animation at the start, left and right bars should slide in from off screen rather than appear)
 
 **Cleanup**
 - Make our colour constants fit the DawnBringer palette
