@@ -15,7 +15,7 @@ class BaseAI:
         shuffle(all_creatures)
         creatures = sorted(
             [c for c in all_creatures if c.alignment == Alignment.PLAYER],
-            key=lambda c: zone.tile_distance(creature.tile, c.tile)
+            key=lambda c: zone.tile_distance(creature.tile, c.tile), reverse=True
         )
         if not creatures:
             return False

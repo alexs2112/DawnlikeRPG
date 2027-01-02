@@ -38,6 +38,8 @@ class CombatScreen(ZoneScreen):
         self.update_movements()
         self.update_to_attack()
 
+        # TODO: Need a way to end combat here if valid
+
         # Update mouse
         self.mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
         if self.input_allowed():
@@ -84,7 +86,7 @@ class CombatScreen(ZoneScreen):
                         if self.get_current().can_attack(target, self.zone):
                             self.get_current().queue_attack(target)
 
-        if len(self.zone.creatures) == 0:
+        if self.combat_finished():
             from src.screens.exploreScreen import ExploreScreen
             return ExploreScreen(self.canvas, self.player, self.zone)
 
@@ -126,6 +128,12 @@ class CombatScreen(ZoneScreen):
             return False
         for c in self.zone.get_creatures():
             if c.move_pos or c.move_tiles:
+                return False
+        return True
+
+    def combat_finished(self):
+        for c in self.zone.get_creatures():
+            if c.alignment == Alignment.ENEMY:
                 return False
         return True
 

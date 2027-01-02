@@ -1,5 +1,5 @@
 from src.creatures.creature import *
-from src.creatures.ai.baseAI import BaseAI
+from src.creatures.ai import *
 from src.sprites.spriteHandler import get_sprite_handler
 from src.creatures.skills.skillFactory import get_skill_factory
 
@@ -50,5 +50,5 @@ class CreatureFactory:
         c.set(Stat.DAMAGE, (0,4))
         c.alignment = Alignment.FRIEND
         c.dialogue_file = "test.ink.json"
-        # AI to flee enemies, and return to spot once combat is done
+        c.ai = FleeAI(5)
         return c
