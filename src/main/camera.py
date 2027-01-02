@@ -40,6 +40,11 @@ class Camera:
         y = (sy - self.pos[1]) * TILE_SCALE
         return x, y
 
+    def get_mouse_pos(self, mx, my):
+        x = (mx // TILE_SCALE + self.pos[0])
+        y = (my // TILE_SCALE + self.pos[1])
+        return x, y
+
     def get_mouse_tile(self, mx, my):
         x = (mx // TILE_SCALE + self.pos[0]) // TILE_SIZE
         y = (my // TILE_SCALE + self.pos[1]) // TILE_SIZE
@@ -51,11 +56,8 @@ class Camera:
         return x, y
 
     def get_mouse_creature(self):
-        mouse_tile = self.get_mouse_tile(*pygame.mouse.get_pos())
-        for c in self.zone.get_creatures():
-            if c.tile == mouse_tile:
-                return c
-        return None
+        pos = self.get_mouse_pos(*pygame.mouse.get_pos())
+        return self.zone.creature_at_pos(pos)
 
     def highlight_mouse_creature(self, canvas, colour=None):
         c = self.get_mouse_creature()

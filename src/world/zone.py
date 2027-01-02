@@ -59,6 +59,13 @@ class Zone:
                 return c
         return None
 
+    def creature_at_pos(self, pos):
+        x, y = pos
+        for c in self.get_creatures():
+            if c.x <= x < c.x + TILE_SIZE and c.y <= y < c.y + TILE_SIZE:
+                return c
+        return None
+
     def spawn_creatures(self):
         for data in self.data.creatures:
             c = self.creature_factory.creature_by_name(data.creature)

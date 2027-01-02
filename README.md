@@ -27,6 +27,7 @@ No AI was used in the making of this toy.
 - The little high-pitched rapid-fire beeping noises when dialogue is being spoken
 - Better smooth movement handling: Creatures intersect with walls above them to give illusion of 3D, give tighter collision maps as sprites do not fill a full 16x16 rect and look like you are colliding with air
 - *Stretch Goal*: Mouse click to walk breaks each tile into 4 sub-tiles for smoother movement, rather than pathing along the grid
+- Show speech bubbles or something over an NPC head when they have something important to say
 
 **Small Things**
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
