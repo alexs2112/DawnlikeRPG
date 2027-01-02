@@ -1,5 +1,6 @@
 import os
 import random
+import textwrap
 from src.main.constants import DIALOGUE_SPEED
 from bink.story import story_from_file
 from src.screens.dialogue.textToSpeech import generate_blip
@@ -49,10 +50,11 @@ class DialogueManager:
     def is_done(self):
         return not self.story.can_continue() and not self.choices
 
-    def advance(self):
+    def advance(self, char_width):
         self.lines = []
         while self.story.can_continue():
-            self.lines.append(self.story.cont())
+            new_line = self.story.cont()
+            self.lines.extend(textwrap.wrap(new_line, width=char_width, break_long_words=True))
 
         self.choices = []
         for c in self.story.get_current_choices():

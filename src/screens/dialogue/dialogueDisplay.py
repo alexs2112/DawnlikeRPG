@@ -13,11 +13,13 @@ FONT_SIZE = 32
 class DialogueDisplay:
     def __init__(self, filename, pos, dimensions):
         self.manager = DialogueManager(filename)
-        self.manager.advance()
         self.pos = pos
         self.width, self.height = dimensions
         self.canvas = pygame.Surface(dimensions, pygame.SRCALPHA)
         self.text_handler = get_text_handler()
+
+        self.max_chars = self.get_max_chars(self.width)
+        self.manager.advance(self.max_chars)
 
     def update(self):
         ms = get_clock().get_time()
@@ -53,7 +55,7 @@ class DialogueDisplay:
     def select(self, index):
         if -1 < index < len(self.manager.get_choices()):
             self.manager.choose(index)
-            self.manager.advance()
+            self.manager.advance(self.max_chars)
 
     def click(self, pos):
         index = self.mouse_option(pos)
@@ -82,3 +84,6 @@ class DialogueDisplay:
 
     def is_finished(self):
         return self.manager.finished
+
+    def get_max_chars(self, line_width):
+        return line_width // self.text_handler.average_width(FONT_SIZE)

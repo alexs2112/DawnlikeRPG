@@ -1,5 +1,6 @@
 import os
 import pygame
+import string
 
 FONT_PATH = "BoldPixels.ttf"
 
@@ -38,3 +39,8 @@ class TextHandler:
         x -= text.get_width() / 2
         surface.blit(text, (x,y))
         return text.get_width(), text.get_height()
+
+    def average_width(self, font_size):
+        font = self.get_font(font_size)
+        chars = string.ascii_letters + string.digits
+        return font.size(chars)[0] / len(chars)
