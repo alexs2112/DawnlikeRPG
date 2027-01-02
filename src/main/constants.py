@@ -10,6 +10,9 @@ MOVEMENT_SPEED = TILE_SIZE / 8
 
 DIALOGUE_SPEED = 30     # Characters per second
 
+MASTER_VOLUME = 0.5
+VOICE_VOLUME = 0.5
+
 # Some colours
 BLACK       = (  0,  0,  0)
 WHITE       = (255,255,255)

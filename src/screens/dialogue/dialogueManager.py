@@ -1,6 +1,8 @@
 import os
+import random
 from src.main.constants import DIALOGUE_SPEED
 from bink.story import story_from_file
+from src.screens.dialogue.textToSpeech import generate_blip
 
 class DialogueManager:
     def __init__(self, filename):
@@ -71,7 +73,9 @@ class DialogueManager:
         if self.visible_chars - 1 < 0:
             interval = 1000 / DIALOGUE_SPEED
         else:
-            interval = 1000 / self.get_character_delay(line[self.visible_chars-1])
+            char = line[self.visible_chars-1]
+            interval = 1000 / self.get_character_delay(char)
+            self.speak(char)
 
         if self.timer >= interval:
             self.timer -= interval
@@ -104,3 +108,15 @@ class DialogueManager:
             return DIALOGUE_SPEED / 1.5
 
         return DIALOGUE_SPEED
+
+    def speak(self, char):
+        if char.isalnum():
+            variation = 30
+            pitch = 300 + random.randint(
+                -variation,
+                variation
+            )
+
+            generate_blip(
+                frequency=pitch,
+            ).play()
