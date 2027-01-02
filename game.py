@@ -2,9 +2,8 @@ import pygame
 from src.main.constants import *
 from src.screens.exploreScreen import ExploreScreen
 from src.world.zone import Zone
+from src.main.clock import get_clock
 from src.creatures.creatureFactory import get_creature_factory
-
-CLOCK = pygame.time.Clock()
 
 class Game:
     def __init__(self):
@@ -28,7 +27,7 @@ class Game:
 
     def main_loop(self):
         while True:
-            CLOCK.tick(FRAMERATE)
+            get_clock().tick(FRAMERATE)
             events = pygame.event.get()
             for event in events:
                 if event.type == pygame.QUIT:

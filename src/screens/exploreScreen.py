@@ -24,22 +24,22 @@ class ExploreScreen(ZoneScreen):
     def update(self):
         self.update_player_movement()
 
+        if self.dialogue:
+            self.dialogue.update()
+
     def handle(self, events):
         if self.dialogue:
             for event in events:
                 if event.type == pygame.KEYDOWN:
-
-                    # TEMP
-                    if event.key == pygame.K_SPACE:
-                        self.dialogue = None
-
-                    elif event.key in NUMBER_KEYS:
+                    self.dialogue.reveal_all()
+                    if event.key in NUMBER_KEYS:
                         index = NUMBER_KEYS.index(event.key)
                         self.dialogue.select(index)
                         if self.dialogue.is_done():
                             self.dialogue = None
 
                 elif event.type == pygame.MOUSEBUTTONDOWN:
+                    self.dialogue.reveal_all()
                     if event.button == 1:
                         mx, my = pygame.mouse.get_pos()
                         x, y = mx - self.dialogue_pos[0], my - self.dialogue_pos[1]

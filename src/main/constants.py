@@ -8,6 +8,8 @@ TILE_SCALE = 4      # 64x64
 # How many pixels do you move per frame
 MOVEMENT_SPEED = TILE_SIZE / 8
 
+DIALOGUE_SPEED = 30     # Characters per second
+
 # Some colours
 BLACK       = (  0,  0,  0)
 WHITE       = (255,255,255)
