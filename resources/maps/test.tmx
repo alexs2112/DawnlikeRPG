@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="9">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="10">
  <tileset firstgid="1" source="../tilesets/floor.tsx"/>
  <tileset firstgid="820" source="../tilesets/wall.tsx"/>
  <layer id="1" name="Tile Layer 1" width="30" height="20">
@@ -53,6 +53,13 @@
     <property name="function" value="log"/>
     <property name="isActive" type="bool" value="true"/>
    </properties>
+  </object>
+  <object id="9" name="Wizard" type="Creature" x="72" y="26.6667">
+   <properties>
+    <property name="creature" value="wizard"/>
+    <property name="isActive" type="bool" value="true"/>
+   </properties>
+   <point/>
   </object>
  </objectgroup>
 </map>

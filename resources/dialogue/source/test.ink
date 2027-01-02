@@ -1,17 +1,24 @@
-Hello World!
--> hub
+# title: Wizard
+Hello grand adventurer! I am an unfinished wizard, who was placed on this cruel world for testing dialogue.
+-> intro
+
+=== intro ===
+Please speak to me, it is my only purpose.
+
+ + [Hello creature abandoned by fate.] -> hub
 
 === hub ===
-This is the dialogue hub
+Please speak to me, it is my only purpose.
 
- + [This is a repeating choice.] -> repeating
- * [This choice will not appear again.] -> never
+ + [Please introduce yourself again.] -> intro
+ + [I wish to continue your agony.] -> repeating
+ * [I can never ask you this question again.] -> never
  * [Goodbye.] -> END
 
 === repeating ===
-Well done
--> hub
+Oh no!
+ + [haha] -> hub
 
 === never ===
 Okay!
--> hub
+ + [Okay.] -> hub

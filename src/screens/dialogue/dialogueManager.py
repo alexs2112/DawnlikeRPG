@@ -30,6 +30,20 @@ class DialogueManager:
     def get_choices(self):
         return self.choices
 
+    def global_tags(self):
+        return self.story.get_global_tags()
+
+    def current_tags(self):
+        return self.story.get_current_tags()
+
+    def get_tag(self, tag_name):
+        for tag in self.current_tags():
+            if tag.startswith(f"{tag_name}:"):
+                return tag.split(":", 1)[1].strip()
+        for tag in self.global_tags():
+            if tag.startswith(f"{tag_name}:"):
+                return tag.split(":", 1)[1].strip()
+
     def is_done(self):
         return not self.story.can_continue() and not self.choices
 
@@ -54,10 +68,10 @@ class DialogueManager:
         self.timer += ms
         line = self.lines[self.current_line]
 
-        if self.visible_chars + 1 >= len(line):
+        if self.visible_chars - 1 < 0:
             interval = 1000 / DIALOGUE_SPEED
         else:
-            interval = 1000 / self.get_character_delay(line[self.visible_chars + 1])
+            interval = 1000 / self.get_character_delay(line[self.visible_chars-1])
 
         if self.timer >= interval:
             self.timer -= interval
@@ -81,27 +95,12 @@ class DialogueManager:
 
     def get_character_delay(self, char):
         if char in ".!?":
-            return DIALOGUE_SPEED * 8
+            return DIALOGUE_SPEED / 8
 
         if char in ",;:":
-            return DIALOGUE_SPEED * 4
+            return DIALOGUE_SPEED / 4
 
         if char.isspace():
-            return DIALOGUE_SPEED * 1.5
+            return DIALOGUE_SPEED / 1.5
 
         return DIALOGUE_SPEED
-
-if __name__=="__main__":
-    d = DialogueManager("test.ink.json")
-    print(d.get_lines())
-    d.advance()
-    while not d.is_done():
-        for l in d.get_lines():
-            print(l)
-        print("-----------")
-        for i, c in enumerate(d.get_choices()):
-            print(f"{i}: {c}")
-        x = input()
-        if x.isdigit() and int(x) < len(d.get_choices()):
-            d.choose(int(x))
-            d.advance()

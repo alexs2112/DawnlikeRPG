@@ -15,11 +15,12 @@ class ExploreScreen(ZoneScreen):
         super().__init__(canvas, player, zone)
 
         self.dialogue = None
-        self.dialogue_pos = (256, SCREEN_HEIGHT - 256)
-        self.dialogue_dimensions = (SCREEN_WIDTH - 256 * 2, 256)
+        self.dialogue_pos = (512, SCREEN_HEIGHT - 320)
+        self.dialogue_dimensions = (SCREEN_WIDTH - 512 * 2, 320)
 
         self.player_path = []           # Tiles for the player to follow
         self.player_movement_queue = [] # Steps to the next tile
+        self.to_speak = None            # If we are pathing next to a creature to speak to them
 
     def update(self):
         self.update_player_movement()
@@ -31,21 +32,25 @@ class ExploreScreen(ZoneScreen):
         if self.dialogue:
             for event in events:
                 if event.type == pygame.KEYDOWN:
-                    self.dialogue.reveal_all()
-                    if event.key in NUMBER_KEYS:
-                        index = NUMBER_KEYS.index(event.key)
-                        self.dialogue.select(index)
-                        if self.dialogue.is_done():
-                            self.dialogue = None
+                    if self.dialogue.is_finished():
+                        if event.key in NUMBER_KEYS:
+                            index = NUMBER_KEYS.index(event.key)
+                            self.dialogue.select(index)
+                            if self.dialogue.is_done():
+                                self.dialogue = None
+                    else:
+                        self.dialogue.reveal_all()
 
                 elif event.type == pygame.MOUSEBUTTONDOWN:
-                    self.dialogue.reveal_all()
-                    if event.button == 1:
-                        mx, my = pygame.mouse.get_pos()
-                        x, y = mx - self.dialogue_pos[0], my - self.dialogue_pos[1]
-                        self.dialogue.click((x,y))
-                        if self.dialogue.is_done():
-                            self.dialogue = None
+                    if self.dialogue.is_finished():
+                        if event.button == 1:
+                            mx, my = pygame.mouse.get_pos()
+                            x, y = mx - self.dialogue_pos[0], my - self.dialogue_pos[1]
+                            self.dialogue.click((x,y))
+                            if self.dialogue.is_done():
+                                self.dialogue = None
+                    else:
+                        self.dialogue.reveal_all()
 
         else:
             keys = pygame.key.get_pressed()
@@ -75,6 +80,10 @@ class ExploreScreen(ZoneScreen):
                         mouse_tile = self.camera.get_mouse_tile(*pygame.mouse.get_pos())
                         self.player_path = self.pathfind_to_tile(self.player, mouse_tile)
 
+                        mouse_creature = self.camera.get_mouse_creature()
+                        if mouse_creature and mouse_creature.dialogue_file:
+                            self.to_speak = mouse_creature
+
         if self.zone.combat_check():
             self.reset_mouse()
             from src.screens.combatScreen import CombatScreen
@@ -98,6 +107,7 @@ class ExploreScreen(ZoneScreen):
     def reset_mouse(self):
         self.player_path = []
         self.player_movement_queue = []
+        self.to_speak = None
 
     def update_player_movement(self):
         if self.player_movement_queue:
@@ -106,3 +116,7 @@ class ExploreScreen(ZoneScreen):
         if not self.player_movement_queue:
             if self.player_path:
                 self.player_movement_queue = self.move_creature_to_tile(self.player, self.player_path.pop(0))
+
+        if not self.player_movement_queue and not self.player_path and self.to_speak:
+            self.dialogue = DialogueDisplay(self.to_speak.dialogue_file, self.dialogue_pos, self.dialogue_dimensions)
+            self.to_speak = None

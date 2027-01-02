@@ -15,7 +15,12 @@ class CreatureFactory:
         self.spriteHandler = get_sprite_handler()
 
     def creature_by_name(self, name):
-        if name == "skeleton": return self.skeleton()
+        func = {
+            "skeleton": self.skeleton,
+            "wizard": self.wizard,
+        }[name]
+        if func:
+            return func()
         return None
 
     def player(self):
@@ -35,4 +40,15 @@ class CreatureFactory:
         c.set(Stat.MAX_HP, 10)
         c.set(Stat.DAMAGE, (2,3))
         c.ai = BaseAI()
+        return c
+
+    def wizard(self):
+        s = self.spriteHandler.load_sprite(sx=0,sy=32)
+        c = Creature("Wizard", s)
+        c.set(Stat.SPEED, 10)
+        c.set(Stat.MAX_HP, 10)
+        c.set(Stat.DAMAGE, (0,4))
+        c.alignment = Alignment.FRIEND
+        c.dialogue_file = "test.ink.json"
+        # AI to flee enemies, and return to spot once combat is done
         return c

@@ -2,6 +2,7 @@ import pygame
 from src.screens.dialogue.dialogueManager import DialogueManager
 from src.main.textHandler import get_text_handler
 from src.main.clock import get_clock
+from src.main.constants import *
 
 BACKGROUND_COLOUR = (34,32,52)
 BORDER_COLOUR = (203,219,252)
@@ -26,11 +27,15 @@ class DialogueDisplay:
         self.canvas.fill(BACKGROUND_COLOUR)
         pygame.draw.rect(self.canvas, BORDER_COLOUR, (0, 0, self.width, self.height), width=3)
 
+        y = 32
+
+        title = self.manager.get_tag("title")
+        if title:
+            self.text_handler.write(self.canvas, title, FONT_SIZE, (32, y), WHITE)
+            y += FONT_SIZE + 6
+
         for i, line in enumerate(self.manager.get_visible()):
-            try:
-                self.text_handler.write(self.canvas, line, FONT_SIZE, (48, 32 + i * FONT_SIZE), TEXT_COLOUR)
-            except:
-                print(line)
+            self.text_handler.write(self.canvas, line, FONT_SIZE, (48, y + i * FONT_SIZE), TEXT_COLOUR)
 
         # Only display choices when text scroll is finished
         if self.manager.finished:
@@ -74,3 +79,6 @@ class DialogueDisplay:
 
     def reveal_all(self):
         return self.manager.reveal_all()
+
+    def is_finished(self):
+        return self.manager.finished

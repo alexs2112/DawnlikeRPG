@@ -66,6 +66,9 @@ class Creature:
         self.movement_left = 0  # How many spaces it has left after choosing to move on its turn
         self.skills = []
 
+        # If you can speak to this character
+        self.dialogue_file = None
+
     def get(self, value):
         if value in self.stat:
             return self.stat[value]

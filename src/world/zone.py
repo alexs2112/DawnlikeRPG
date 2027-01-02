@@ -1,6 +1,7 @@
 from src.main.constants import *
 from src.world.zoneLoader import ZoneLoader
 from src.creatures.creatureFactory import get_creature_factory
+from src.creatures.creature import Alignment
 
 WALL_FILE = "wall.png"
 
@@ -85,7 +86,7 @@ class Zone:
     def combat_check(self):
         # If the player is too close to enemies, start combat
         for c in self.creatures:
-            if abs(self.player.x - c.x) < TILE_SIZE * 3 and abs(self.player.y - c.x < TILE_SIZE * 3):
+            if abs(self.player.x - c.x) < TILE_SIZE * 3 and abs(self.player.y - c.x < TILE_SIZE * 3) and c.alignment == Alignment.ENEMY:
                 return True
         return False
 
