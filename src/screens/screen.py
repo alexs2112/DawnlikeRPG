@@ -1,15 +1,12 @@
 import os
 import pygame
 from src.main.constants import *
-
-FONT_PATH = "BoldPixels.ttf"
+from src.main.textHandler import get_text_handler
 
 class Screen:
     def __init__(self, canvas):
         self.canvas = canvas
-
-        # Cache loading fonts by size
-        self.fonts = {}
+        self.text_handler = get_text_handler()
 
         # Cache loaded UI elements by filename and rect (formatted as a string)
         self.cache = {}
@@ -25,19 +22,6 @@ class Screen:
     # 3. Triggers once per frame to update the canvas
     def display(self):
         self.canvas.fill(BLACK)
-
-    def write(self, text, size, pos, colour=(255,255,255), new_surface=None):
-        if size not in self.fonts:
-            font = pygame.font.Font(os.path.join("resources", "fonts", FONT_PATH), size)
-        else:
-            font = self.fonts[size]
-        text = font.render(text, False, colour)
-
-        if not new_surface:
-            new_surface = self.canvas
-        new_surface.blit(text, pos)
-
-        return text.get_width(), text.get_height()
 
     def draw(self, filename, src, dest, dimensions, new_surface=None):
         # src: (x,y) or (x,y,w,h)
@@ -61,3 +45,8 @@ class Screen:
         if not new_surface:
             new_surface = self.canvas
         new_surface.blit(scaled, dest)
+
+    def write(self, text, size, pos, colour=(255,255,255), new_surface=None):
+        if not new_surface:
+            new_surface = self.canvas
+        return self.text_handler.write(new_surface, text, size, pos, colour)

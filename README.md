@@ -9,19 +9,24 @@ No AI was used in the making of this toy.
 
 ### TODO LIST
 **Milestones**
+- NPC Dialogue
+- Transition between zone tiles in a larger map
 - Field of view & memory of what has been seen (store this as a binary string per area)
 - Everything else
 
-**Explore Mode**
-- Allow creatures to halfway intersect with walls directly above them to give impression of 3 dimensions
-- Account for creature sprite size for collisions, as sprites can have blank space on the sides that should not cause a collision
-    - Probably easiest to do a range of sizes for creatures, not strictly the same size as each tile and each other
-- *Stretch Goal*: Mouse click to walk breaks each tile into 4 sub-tiles for smoother movement, rather than pathing along the grid
+**Dialogue**
+- Using ink/inky for writing dialogue trees
+- Both mouse and number keys for selecting choices
+- Dialogue can be triggered by clicking NPCs/Entities (signs) or can be triggered by walking over an event
+- Allow dialogue to be triggered in combat, essentially pausing combat until it is resolved.
 
 **Potential Ideas**
 - Make Camp: When no enemies are around, make camp in the current location. Add shaders to make it seem nighttime and cozy, can cook food, craft items, talk to companions, refresh more powerful skills
 - Armor: Stat like DOS2, when depleted status effects are 100% effective, otherwise immune. Maybe it regenerates on some enemies after recovering from hard CC to prevent stun-lock?
-- Investigate using 32x32 sprites instead, 16x16 is fairly limiting
+- Character portraits in dialogue
+- The little high-pitched rapid-fire beeping noises when dialogue is being spoken
+- Better smooth movement handling: Creatures intersect with walls above them to give illusion of 3D, give tighter collision maps as sprites do not fill a full 16x16 rect and look like you are colliding with air
+- *Stretch Goal*: Mouse click to walk breaks each tile into 4 sub-tiles for smoother movement, rather than pathing along the grid
 
 **Small Things**
 - Incremental movement: AP/Movement counts down each space of movement, instead of all at once. Also should be able to cancel movement before you have reached the goal
@@ -42,3 +47,4 @@ No AI was used in the making of this toy.
 - [DawnLike Tileset by DragonDePlatino and DawnBringer](https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181)
 - [BoldPixels Font by Yūki](https://yukipixels.itch.io/boldpixels)
 - [1-bit Pixel Icons by Nikoichu](https://nikoichu.itch.io/pixel-icons)
+- [Ink narrative scripting](https://www.inklestudios.com/ink/)

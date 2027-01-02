@@ -3,7 +3,7 @@ SCREEN_HEIGHT = 1080
 FRAMERATE = 30
 
 TILE_SIZE = 16      # 16x16
-TILE_SCALE = 5      # 80x80
+TILE_SCALE = 4      # 64x64
 
 # How many pixels do you move per frame
 MOVEMENT_SPEED = TILE_SIZE / 8
